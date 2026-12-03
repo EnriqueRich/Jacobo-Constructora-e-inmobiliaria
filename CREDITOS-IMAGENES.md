@@ -5,7 +5,7 @@ Material ilustrativo de terceros. No representa obras, equipo en inventario, pro
 Licencia: [Pexels](https://www.pexels.com/license/).
 
 - `docs/img/referencias/acero-*.webp`: [Ümit Tektaş](https://www.pexels.com/photo/construction-worker-handling-rebar-with-tool-close-up-36847985/)
-- `docs/img/referencias/obra-nueva-*.webp`: [D Goug](https://www.pexels.com/photo/residential-construction-site-with-scaffolding-40496792/)
+- `docs/img/referencias/obra-negra-mexico-*.webp`: [Josh Withers, obra residencial fotografiada en Los Cerritos, México](https://www.pexels.com/photo/residential-building-in-construction-16076663/)
 - `docs/img/referencias/remodelacion-*.webp`: [Ksenia Chernaya](https://www.pexels.com/photo/crop-man-measuring-wall-at-home-5691675/)
 - `docs/img/referencias/acabados-*.webp`: [Sergei Starostin](https://www.pexels.com/photo/unfinished-wall-tiling-in-construction-site-29181495/)
 - `docs/img/referencias/planos-*.webp`: [Tima Miroshnichenko](https://www.pexels.com/photo/person-people-creative-building-6615239/)

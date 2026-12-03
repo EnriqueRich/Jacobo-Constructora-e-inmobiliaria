@@ -7,7 +7,5 @@
 .jacobo-ref__grid--one { grid-template-columns: minmax(0, 1fr); max-width: 52rem; }
 .jacobo-ref figure { margin: 0; background: var(--white, #fff); border: 1px solid var(--line, #dce3d2); border-radius: var(--radius-media, .8rem); overflow: hidden; }
 .jacobo-ref img { display: block; width: 100%; height: auto; aspect-ratio: 8/5; object-fit: cover; }
-.jacobo-ref figcaption { display: grid; row-gap: .3rem; padding: .8rem 1rem; font-size: .9rem; line-height: 1.4; color: var(--ink, #262c21); }
-.jacobo-ref__credit { font-size: .79rem; color: var(--muted, #565e4f); }
-.jacobo-ref__credit a { text-decoration: underline; text-underline-offset: .17em; }
+.jacobo-ref figcaption { padding: .8rem 1rem; font-size: .9rem; line-height: 1.4; color: var(--ink, #262c21); }
 .jacobo-ref--guide { margin-top: 2.75rem; border-radius: var(--radius-media, .8rem); }
