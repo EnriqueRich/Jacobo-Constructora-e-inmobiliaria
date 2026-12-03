@@ -6,9 +6,12 @@
   if (!video || !button || !video.canPlayType('video/mp4')) return;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const connection = navigator.connection;
-  let inView = !('IntersectionObserver' in window);
+  const r = hero.getBoundingClientRect();
+  let inView = Math.max(0, Math.min(innerHeight, r.bottom) - Math.max(0, r.top)) >= r.height * .20;
   let choice = null;
   let failed = false;
+  let pending = false;
+  video.defaultMuted = true;
   video.muted = true;
   const wantsMotion = () => choice ?? (!motion.matches && !connection?.saveData);
   const updateLabel = () => {
@@ -16,22 +19,32 @@
   };
   const sync = () => {
     if (failed) return;
-    if (!wantsMotion() || !inView || document.hidden) {
+    const shouldPlay = wantsMotion() && inView && !document.hidden;
+    video.autoplay = shouldPlay;
+    if (!shouldPlay) {
       if (!video.paused) video.pause();
+      if (!wantsMotion()) button.hidden = false;
       updateLabel();
       return;
     }
     if (!video.hasAttribute('src')) video.src = video.dataset.src;
-    video.play().catch(updateLabel);
+    if (!video.paused || pending) return;
+    pending = true;
+    video.play().catch(() => {
+      if (!failed && inView && wantsMotion() && !document.hidden) {
+        updateLabel();
+        button.hidden = false;
+      }
+    }).finally(() => { pending = false; });
   };
   video.addEventListener('playing', () => {
-    hero.setAttribute('data-video-ready', '');
     updateLabel();
+    button.hidden = false;
   });
   video.addEventListener('pause', updateLabel);
   video.addEventListener('error', () => {
     failed = true;
-    hero.removeAttribute('data-video-ready');
+    hero.setAttribute('data-video-failed', '');
     button.hidden = true;
   });
   button.addEventListener('click', () => { choice = video.paused; sync(); });
@@ -44,6 +57,5 @@
   document.addEventListener('visibilitychange', sync);
   motion.addEventListener?.('change', sync);
   connection?.addEventListener?.('change', sync);
-  button.hidden = false;
   sync();
 })();

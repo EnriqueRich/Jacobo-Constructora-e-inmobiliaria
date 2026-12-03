@@ -17,4 +17,4 @@ Licencia: [Pexels](https://www.pexels.com/license/).
 
 ## Video de fondo en Inicio
 
-- `docs/media/armado-varilla-inicio.mp4` y `docs/media/armado-varilla-poster.webp`: [Metalwork Construction on Rebar Framework, Ümit Tektaş](https://www.pexels.com/video/metalwork-construction-on-rebar-framework-41276945/), [licencia Pexels](https://www.pexels.com/license/). Extracto recortado, comprimido y sin audio con fotograma de respaldo. Toma de stock; no representa personal ni obra de Jacobo.
+- `docs/media/cuadrilla-concreto-inicio.mp4` y `docs/media/cuadrilla-concreto-poster.webp`: [Aerial View of Construction Workers Mixing Concrete, Saulo Nulo](https://www.pexels.com/video/aerial-view-of-construction-workers-mixing-concrete-36179572/), [licencia Pexels](https://www.pexels.com/license/). Extracto recortado, comprimido y sin audio, con fotograma de respaldo. Toma de stock; no representa personal, equipo ni obra de Jacobo.
