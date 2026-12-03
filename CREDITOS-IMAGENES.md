@@ -18,3 +18,12 @@ Licencia: [Pexels](https://www.pexels.com/license/).
 ## Video de fondo en Inicio
 
 - `docs/media/cuadrilla-concreto-inicio.mp4` y `docs/media/cuadrilla-concreto-poster.webp`: [Aerial View of Construction Workers Mixing Concrete, Saulo Nulo](https://www.pexels.com/video/aerial-view-of-construction-workers-mixing-concrete-36179572/), [licencia Pexels](https://www.pexels.com/license/). Extracto recortado, comprimido y sin audio, con fotograma de respaldo. Toma de stock; no representa personal, equipo ni obra de Jacobo.
+
+## Imágenes editoriales de Diseño
+
+Los espacios mostrados son inspiración visual, no proyectos ejecutados por Jacobo.
+
+- `docs/img/diseno-editorial/fachada-mexico-*.webp`: [Julio Lopez](https://www.pexels.com/photo/modern-apartment-building-in-mexico-city-34109689/)
+- `docs/img/diseno-editorial/acceso-merida-*.webp`: [Michael Juarez](https://www.pexels.com/photo/elegant-mexican-interior-with-cactus-and-modern-design-33363372/)
+- `docs/img/diseno-editorial/mesa-planos-*.webp`: [Ron Lach](https://www.pexels.com/photo/top-view-of-an-architect-sitting-at-a-desk-and-creating-a-project-9618456/)
+- `docs/img/diseno-editorial/materiales-*.webp`: [kaboompics](https://www.pexels.com/photo/paper-paint-samples-and-material-samples-4968698/)
