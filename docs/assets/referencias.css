@@ -1,0 +1,13 @@
+/* Fotografías editoriales, siempre identificadas como referencias. */
+.jacobo-ref { padding: clamp(2.75rem, 6vw, 5.5rem) 0; background: var(--canvas-wash, #eef2e6); }
+.jacobo-ref__inner { width: min(75rem, calc(100% - 2.5rem)); margin-inline: auto; }
+.jacobo-ref h2 { max-width: 26ch; margin: .35rem 0 .75rem; }
+.jacobo-ref__intro { max-width: 65ch; margin-bottom: 1.6rem; color: var(--muted, #565e4f); }
+.jacobo-ref__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: clamp(.9rem, 2.2vw, 1.5rem); }
+.jacobo-ref__grid--one { grid-template-columns: minmax(0, 1fr); max-width: 52rem; }
+.jacobo-ref figure { margin: 0; background: var(--white, #fff); border: 1px solid var(--line, #dce3d2); border-radius: var(--radius-media, .8rem); overflow: hidden; }
+.jacobo-ref img { display: block; width: 100%; height: auto; aspect-ratio: 8/5; object-fit: cover; }
+.jacobo-ref figcaption { display: grid; row-gap: .3rem; padding: .8rem 1rem; font-size: .9rem; line-height: 1.4; color: var(--ink, #262c21); }
+.jacobo-ref__credit { font-size: .79rem; color: var(--muted, #565e4f); }
+.jacobo-ref__credit a { text-decoration: underline; text-underline-offset: .17em; }
+.jacobo-ref--guide { margin-top: 2.75rem; border-radius: var(--radius-media, .8rem); }
