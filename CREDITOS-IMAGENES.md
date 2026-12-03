@@ -14,3 +14,7 @@ Licencia: [Pexels](https://www.pexels.com/license/).
 - `docs/img/referencias/interior-*.webp`: [Alejandro Pacheco](https://www.pexels.com/photo/interior-of-a-modern-living-room-19028887/)
 - `docs/img/referencias/casco-*.webp`: [Thirdman](https://www.pexels.com/photo/a-key-and-hard-hat-on-the-floor-plan-8470864/)
 - `docs/img/referencias/consulta-*.webp`: [Anna Tarazevich](https://www.pexels.com/photo/person-writing-on-a-notebook-5196810/)
+
+## Video de fondo en Inicio
+
+- `docs/media/armado-varilla-inicio.mp4` y `docs/media/armado-varilla-poster.webp`: [Metalwork Construction on Rebar Framework, Ümit Tektaş](https://www.pexels.com/video/metalwork-construction-on-rebar-framework-41276945/), [licencia Pexels](https://www.pexels.com/license/). Extracto recortado, comprimido y sin audio con fotograma de respaldo. Toma de stock; no representa personal ni obra de Jacobo.

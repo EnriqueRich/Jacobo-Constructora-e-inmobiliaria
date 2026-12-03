@@ -1018,6 +1018,8 @@ h3 { font-size: clamp(1.1rem, 2vw, 1.44rem); letter-spacing: -.034em; }
   
   <link rel="stylesheet" href="assets/whatsapp.css">
   <link rel="stylesheet" href="assets/referencias.css">
+  <link rel="preload" as="image" href="media/armado-varilla-poster.webp">
+  <link rel="stylesheet" href="assets/home-motion.css">
   </head><body><div class="review-label">Vista previa de Jacobo · Demostración</div><a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header" data-header><div class="wrap header-inner">
     <a class="brand" href="index.html" aria-label="Jacobo Constructora e Inmobiliaria, inicio"><img src="img/logo.jpg" width="1600" height="900" alt="Jacobo Constructora e Inmobiliaria"></a>
@@ -1028,7 +1030,8 @@ h3 { font-size: clamp(1.1rem, 2vw, 1.44rem); letter-spacing: -.034em; }
       <button type="button" class="menu-toggle" aria-controls="menu-principal" aria-expanded="false" data-menu-toggle hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menú</span></button>
     </div>
   </div></header><div class="visually-hidden" id="selection-announcement" aria-live="polite"></div><main id="contenido" tabindex="-1">
-  <section class="home-hero" aria-labelledby="inicio-titulo">
+  <section class="home-hero home-hero-motion" data-home-motion aria-labelledby="inicio-titulo">
+    <video class="home-motion__video" muted loop playsinline preload="none" poster="media/armado-varilla-poster.webp" data-src="media/armado-varilla-inicio.mp4" aria-hidden="true"></video>
     <div class="wrap home-hero-grid">
       <div class="hero-intro">
         <p class="eyebrow hero-location"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></svg> Villahermosa, Tabasco</p>
@@ -1036,12 +1039,8 @@ h3 { font-size: clamp(1.1rem, 2vw, 1.44rem); letter-spacing: -.034em; }
         <p class="lead">Construye o renueva tu espacio, consulta equipo en renta y encuentra orientación inmobiliaria con Jacobo.</p>
         <div class="button-row"><a class="button button-primary" href="#cotizar">Cotizar mi proyecto</a><a class="button button-secondary" href="maquinaria/index.html">Ver equipos</a></div>
       </div>
-      <figure class="hero-photo hero-composition">
-        <div class="hero-main-shot"><img class="" src="img/home-estructura.webp" alt="Estructura de cubierta y personal trabajando al fondo de una obra abierta" width="1280" height="1120" srcset="img/home-estructura-640.webp 640w, img/home-estructura.webp 1280w" sizes="(max-width: 700px) 75vw, (max-width: 1250px) 45vw, 560px" loading="eager" fetchpriority="high" decoding="async"></div>
-        <div class="hero-inset-shot"><img src="img/home-detalle-cimbra.webp" width="480" height="560" alt="Detalle de un trabajador entre acero y cimbra" decoding="async"></div>
-        <figcaption><span>Registro de obra</span><span>Estructura y cimbra</span></figcaption>
-      </figure>
     </div>
+    <button type="button" class="home-motion__control" data-motion-control hidden>Reproducir video de fondo</button>
   </section>
   <section class="section service-section" aria-labelledby="servicios-titulo">
     <div class="wrap">
@@ -1595,5 +1594,6 @@ if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-moti
 })();
 </script>
 <a class="jacobo-wa" href="https://wa.me/529934752149?text=Hola%2C%20Jacobo.%20Quiero%20informaci%C3%B3n%20para%20una%20cotizaci%C3%B3n." rel="noreferrer" aria-label="Abrir chat de Jacobo en WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 11.5a8.8 8.8 0 0 1-12.9 7.8l-4.6 1.2 1.2-4.4a8.8 8.8 0 1 1 16.3-4.6Z"/><path d="M8.3 8.2c.4 3.3 2.1 5.1 5.6 6.1l1.5-1.1 1.4.9c.2.2.2.6 0 .9-.8 1.1-2 1.2-3.3.8-3.6-1-6.4-3.7-7-7.2-.2-1.1.2-2.2.9-2.5.3-.1.5-.1.7.2l1 1.6-.8 1.1"/></svg><span>WhatsApp</span></a>
+<script src="assets/home-motion.js" defer></script>
 </body>
 </html>
