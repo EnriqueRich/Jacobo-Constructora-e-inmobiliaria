@@ -931,8 +931,12 @@ h3 { font-size: clamp(1.1rem, 2vw, 1.44rem); letter-spacing: -.034em; }
   .service-entry .text-link { display: inline-flex; align-items: center; min-height: 2.75rem; margin-block: -.35rem; }
   .stage-layout .editorial-copy, .stage-viewer { grid-column: 1; grid-row: auto; }
   .stage-grid { gap: .3rem 0; }
-  .faq-section .section-head { display: grid; grid-template-columns: minmax(0, 1fr) clamp(5rem, 20vw, 8rem); gap: 1.2rem; align-items: center; }
-  .faq-photo { margin-top: 0; aspect-ratio: 1.3; }
+  .faq-section { padding-block: 2.75rem 3.4rem; }
+  .faq-section .faq-grid { grid-template-columns: minmax(0, 1fr); gap: 1.15rem; }
+  .faq-section .section-head { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: .7rem; margin-block: 0; }
+  .faq-section .section-head > p { max-width: 45ch; }
+  .faq-section .faq-photo { display: none; }
+  .faq-section .faq-list summary { min-height: 3rem; scroll-margin-block: .75rem 4.5rem; }
   .quote-photo-backdrop { background: var(--footer); }
   .quote-photo-backdrop::after { background: linear-gradient(180deg, rgb(19 32 18 / .86), rgb(19 32 18 / .78) 20rem, transparent 32rem); }
   .quote-photo-backdrop img { height: 30rem; mask-image: linear-gradient(black 55%, transparent); }
@@ -1019,7 +1023,7 @@ h3 { font-size: clamp(1.1rem, 2vw, 1.44rem); letter-spacing: -.034em; }
   <link rel="stylesheet" href="assets/whatsapp.css">
   <link rel="stylesheet" href="assets/referencias.css">
   <link rel="preload" as="image" href="media/jacobo-obra-original-poster.webp">
-  <link rel="stylesheet" href="assets/home-motion.css?v=obra-jacobo">
+  <link rel="stylesheet" href="assets/home-motion.css?v=movil-safari">
   </head><body><div class="review-label">Vista previa de Jacobo · Demostración</div><a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header" data-header><div class="wrap header-inner">
     <a class="brand" href="index.html" aria-label="Jacobo Constructora e Inmobiliaria, inicio"><img src="img/logo.jpg" width="1600" height="900" alt="Jacobo Constructora e Inmobiliaria"></a>
@@ -1040,7 +1044,10 @@ h3 { font-size: clamp(1.1rem, 2vw, 1.44rem); letter-spacing: -.034em; }
         <div class="button-row"><a class="button button-primary" href="#cotizar">Cotizar mi proyecto</a><a class="button button-secondary" href="maquinaria/index.html">Ver equipos</a></div>
       </div>
     </div>
-    <button type="button" class="home-motion__control" data-motion-control aria-pressed="false" hidden><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 4v12m6-12v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="visually-hidden">Pausar movimiento</span></button>
+    <button type="button" class="home-motion__control" data-motion-control data-motion-action="play" aria-label="Reproducir video de fondo" hidden>
+      <svg class="motion-play" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 4.5 15 10l-8 5.5z" fill="currentColor"/></svg>
+      <svg class="motion-pause" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 4v12m6-12v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
   </section>
   <section class="section service-section" aria-labelledby="servicios-titulo">
     <div class="wrap">
@@ -1594,6 +1601,6 @@ if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-moti
 })();
 </script>
 <a class="jacobo-wa" href="https://wa.me/529934752149?text=Hola%2C%20Jacobo.%20Quiero%20informaci%C3%B3n%20para%20una%20cotizaci%C3%B3n." rel="noreferrer" aria-label="Abrir chat de Jacobo en WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 11.5a8.8 8.8 0 0 1-12.9 7.8l-4.6 1.2 1.2-4.4a8.8 8.8 0 1 1 16.3-4.6Z"/><path d="M8.3 8.2c.4 3.3 2.1 5.1 5.6 6.1l1.5-1.1 1.4.9c.2.2.2.6 0 .9-.8 1.1-2 1.2-3.3.8-3.6-1-6.4-3.7-7-7.2-.2-1.1.2-2.2.9-2.5.3-.1.5-.1.7.2l1 1.6-.8 1.1"/></svg><span>WhatsApp</span></a>
-<script src="assets/home-motion.js?v=obra-jacobo" defer></script>
+<script src="assets/home-motion.js?v=movil-safari" defer></script>
 </body>
 </html>

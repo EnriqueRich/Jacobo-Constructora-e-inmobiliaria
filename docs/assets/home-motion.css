@@ -44,22 +44,31 @@
 .home-hero-motion :is(.button, .home-motion__control):focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 .home-hero-motion .home-motion__control {
   position: absolute;
-  z-index: 1;
-  inset-inline-end: max(1.25rem, calc((100% - 75rem)/2));
-  top: 1rem;
+  z-index: 2;
+  inset-inline-end: max(.8rem, calc((100% - 75rem)/2));
+  top: .75rem;
   display: grid;
   place-items: center;
-  min-width: 44px;
-  min-height: 44px;
-  padding: .45rem;
-  border: 1px solid #e2ead4;
-  border-radius: .55rem;
-  background: #202b1df0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
   color: #fff;
-  font-size: .83rem;
-  font-weight: 680;
 }
-.home-hero-motion .home-motion__control:hover { background: #3b4e35; }
+.home-hero-motion .home-motion__control::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #e2ead4;
+  border-radius: 50%;
+  background: #202b1df0;
+}
+.home-hero-motion .home-motion__control:hover::before { background: #3b4e35; }
+.home-hero-motion .home-motion__control svg { position: relative; }
+.home-motion__control[data-motion-action="play"] .motion-pause,
+.home-motion__control[data-motion-action="pause"] .motion-play { display: none; }
 @media (min-width: 900px) {
   .home-hero.home-hero-motion { background: #293428; }
   .home-hero-motion::before,
