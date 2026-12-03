@@ -3,7 +3,7 @@
   isolation: isolate;
   overflow: hidden;
   color: #fff;
-  background: #283324 url('../media/cuadrilla-concreto-poster.webp') 64% 52% / cover no-repeat;
+  background: #283324 url('../media/jacobo-obra-original-poster.webp') 50% 57% / cover no-repeat;
 }
 .home-hero-motion .home-motion__video {
   position: absolute;
@@ -11,7 +11,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 64% 52%;
+  object-position: 50% 57%;
   pointer-events: none;
 }
 .home-hero-motion[data-video-failed] .home-motion__video { visibility: hidden; }
@@ -21,7 +21,7 @@
   z-index: 0;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, rgba(20,28,18,.89), rgba(20,28,18,.82) 43%, rgba(20,28,18,.30) 78%, rgba(20,28,18,.14));
+  background: linear-gradient(90deg, rgba(20,28,18,.89), rgba(20,28,18,.82) 43%, rgba(20,28,18,.29) 78%, rgba(20,28,18,.12));
 }
 .home-hero-motion .home-hero-grid {
   position: relative;
@@ -47,8 +47,11 @@
   z-index: 1;
   inset-inline-end: max(1.25rem, calc((100% - 75rem)/2));
   top: 1rem;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
   min-height: 44px;
-  padding: .52rem .8rem;
+  padding: .45rem;
   border: 1px solid #e2ead4;
   border-radius: .55rem;
   background: #202b1df0;
@@ -57,6 +60,23 @@
   font-weight: 680;
 }
 .home-hero-motion .home-motion__control:hover { background: #3b4e35; }
+@media (min-width: 900px) {
+  .home-hero.home-hero-motion { background: #293428; }
+  .home-hero-motion::before,
+  .home-hero-motion .home-motion__video {
+    inset: 0 0 0 auto;
+    width: 72%;
+    object-position: 50% 43%;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 26%);
+    mask-image: linear-gradient(to right, transparent, #000 26%);
+  }
+  .home-hero-motion::before {
+    content: '';
+    position: absolute;
+    background: url('../media/jacobo-obra-original-poster.webp') 50% 43% / cover no-repeat;
+    pointer-events: none;
+  }
+}
 @media (max-width: 700px) {
   .home-hero-motion::after { background: linear-gradient(90deg, rgba(20,28,18,.89), rgba(20,28,18,.80) 68%, rgba(20,28,18,.58)); }
   .home-hero-motion .home-hero-grid { min-height: min(32rem, 80svh); }
