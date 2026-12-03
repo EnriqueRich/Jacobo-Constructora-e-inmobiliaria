@@ -696,6 +696,44 @@ h3 { font-size: clamp(1.1rem, 2vw, 1.44rem); letter-spacing: -.034em; }
   
   
   
+  <style>
+/* Acceso directo a WhatsApp. Sin dependencias externas. */
+:root { --jacobo-wa-gap: max(.85rem, env(safe-area-inset-bottom, 0px)); }
+html { scroll-padding-bottom: calc(4.75rem + var(--jacobo-wa-gap)); }
+.site-footer { padding-bottom: calc(4.1rem + var(--jacobo-wa-gap)); }
+.jacobo-wa {
+  position: fixed;
+  z-index: 15;
+  right: max(.85rem, env(safe-area-inset-right, 0px));
+  bottom: var(--jacobo-wa-gap);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-width: 3.25rem;
+  min-height: 3.25rem;
+  padding: .6rem .9rem;
+  border: 1px solid #07553d;
+  border-radius: 999px;
+  background: #07553d;
+  color: #fff;
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: 0 .25rem 1rem #1b36244d;
+}
+.jacobo-wa:hover { background: #064633; }
+.jacobo-wa:focus-visible { outline: 3px solid #153c2e; outline-offset: 3px; }
+.jacobo-wa svg { width: 1.25rem; height: 1.25rem; }
+.jacobo-wa-tip { font-size: .9rem; color: var(--muted); }
+.jacobo-wa-direct { margin-top: .65rem; font-size: .9rem; }
+@media (max-width: 520px) {
+  .jacobo-wa { padding: .6rem; }
+  .jacobo-wa > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  body:has(.lead-form :is(input, select, textarea):focus) .jacobo-wa { display: none; }
+}
+</style>
   </head><body><div class="review-label">Vista previa de Jacobo · Demostración</div><a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header" data-header><div class="wrap header-inner">
     <a class="brand" href="/Jacobo-Constructora-e-inmobiliaria/index.html" aria-label="Jacobo Constructora e Inmobiliaria, inicio"><img src="/Jacobo-Constructora-e-inmobiliaria/img/logo.jpg" width="1600" height="900" alt="Jacobo Constructora e Inmobiliaria"></a>
@@ -1110,5 +1148,6 @@ if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-moti
   document.querySelectorAll('[data-lead-form]').forEach(initForm);
 })();
 </script>
+<a class="jacobo-wa" href="https://wa.me/529934752149?text=Hola%2C%20Jacobo.%20Quiero%20informaci%C3%B3n%20para%20una%20cotizaci%C3%B3n." rel="noreferrer" aria-label="Abrir chat de Jacobo en WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 11.5a8.8 8.8 0 0 1-12.9 7.8l-4.6 1.2 1.2-4.4a8.8 8.8 0 1 1 16.3-4.6Z"/><path d="M8.3 8.2c.4 3.3 2.1 5.1 5.6 6.1l1.5-1.1 1.4.9c.2.2.2.6 0 .9-.8 1.1-2 1.2-3.3.8-3.6-1-6.4-3.7-7-7.2-.2-1.1.2-2.2.9-2.5.3-.1.5-.1.7.2l1 1.6-.8 1.1"/></svg><span>WhatsApp</span></a>
 </body>
 </html>

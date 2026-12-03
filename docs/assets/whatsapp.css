@@ -1,0 +1,36 @@
+/* Acceso directo a WhatsApp. Sin dependencias externas. */
+:root { --jacobo-wa-gap: max(.85rem, env(safe-area-inset-bottom, 0px)); }
+html { scroll-padding-bottom: calc(4.75rem + var(--jacobo-wa-gap)); }
+.site-footer { padding-bottom: calc(4.1rem + var(--jacobo-wa-gap)); }
+.jacobo-wa {
+  position: fixed;
+  z-index: 15;
+  right: max(.85rem, env(safe-area-inset-right, 0px));
+  bottom: var(--jacobo-wa-gap);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-width: 3.25rem;
+  min-height: 3.25rem;
+  padding: .6rem .9rem;
+  border: 1px solid #07553d;
+  border-radius: 999px;
+  background: #07553d;
+  color: #fff;
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: 0 .25rem 1rem #1b36244d;
+}
+.jacobo-wa:hover { background: #064633; }
+.jacobo-wa:focus-visible { outline: 3px solid #153c2e; outline-offset: 3px; }
+.jacobo-wa svg { width: 1.25rem; height: 1.25rem; }
+.jacobo-wa-tip { font-size: .9rem; color: var(--muted); }
+.jacobo-wa-direct { margin-top: .65rem; font-size: .9rem; }
+@media (max-width: 520px) {
+  .jacobo-wa { padding: .6rem; }
+  .jacobo-wa > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  body:has(.lead-form :is(input, select, textarea):focus) .jacobo-wa { display: none; }
+}
