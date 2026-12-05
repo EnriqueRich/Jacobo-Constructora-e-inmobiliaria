@@ -156,7 +156,17 @@ main .editorial-route-index { display: inline-flex; align-items: center; margin-
 [data-layout="company"] .company-directory { grid-template-columns:minmax(0,1fr); align-items:start; gap:1.3rem; }
 [data-layout="company"] .company-directory .interior-service-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; border:0; }
 [data-layout="company"] .company-directory li { display:grid; grid-template-columns:minmax(0,1fr); gap: .9rem; padding:.8rem; border:1px solid var(--line); border-radius:.85rem; background:var(--route-paper); }
-[data-layout="company"] .company-directory .service-photo { width:100%; height:auto; aspect-ratio:16/9; max-height:10rem; }
+[data-layout="company"] .company-directory .service-photo {
+  display:block; width:100%; height:clamp(8rem,15vw,11rem);
+  min-height:0; margin:0; overflow:hidden; border-radius:.55rem;
+}
+[data-layout="company"] .company-directory .service-photo img {
+  display:block; width:100%; height:100%; max-width:100%;
+  aspect-ratio:auto; object-fit:cover; object-position:center; border-radius:0;
+}
+@media (max-width:650px) {
+  [data-layout="company"] .company-directory .service-photo { height:clamp(8.5rem,47vw,13rem); }
+}
 [data-layout="catalog"] .catalog-controls { padding:clamp(.85rem,2vw,1.5rem); background:var(--olive-soft); border:1px solid var(--line); border-radius:.85rem; }
 [data-layout="catalog"] .equipment-card { border-radius:.95rem; overflow:hidden; }
 [data-layout="catalog"] .equipment-card-body { display:flex; flex-direction:column; align-items:flex-start; }
