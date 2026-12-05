@@ -1024,7 +1024,8 @@ h3 { font-size: clamp(1.1rem, 2vw, 1.44rem); letter-spacing: -.034em; }
   <link rel="stylesheet" href="assets/referencias.css">
   <link rel="preload" as="image" href="media/jacobo-obra-original-poster.webp">
   <link rel="stylesheet" href="assets/home-motion.css?v=movil-safari">
-  </head><body><div class="review-label">Vista previa de Jacobo · Demostración</div><a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <link rel="stylesheet" href="assets/jacobo-editorial.css?v=movimiento-3d">
+</head><body><div class="review-label">Vista previa de Jacobo · Demostración</div><a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header" data-header><div class="wrap header-inner">
     <a class="brand" href="index.html" aria-label="Jacobo Constructora e Inmobiliaria, inicio"><img src="img/logo.jpg" width="1600" height="900" alt="Jacobo Constructora e Inmobiliaria"></a>
     <nav class="primary-nav" id="menu-principal" aria-label="Navegación principal"><a href="constructora/index.html">Construcción</a><a href="maquinaria/index.html">Renta de equipo</a><a href="inmobiliaria/index.html">Inmobiliaria</a><a href="nosotros/index.html">Nosotros</a><a href="blog/index.html">Guías y consejos</a></nav>
@@ -1034,14 +1035,17 @@ h3 { font-size: clamp(1.1rem, 2vw, 1.44rem); letter-spacing: -.034em; }
       <button type="button" class="menu-toggle" aria-controls="menu-principal" aria-expanded="false" data-menu-toggle hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menú</span></button>
     </div>
   </div></header><div class="visually-hidden" id="selection-announcement" aria-live="polite"></div><main id="contenido" tabindex="-1">
-  <section class="home-hero home-hero-motion" data-home-motion aria-labelledby="inicio-titulo">
+  <section class="home-hero home-hero-motion" data-home-motion data-profundidad="portada" aria-labelledby="inicio-titulo">
     <video class="home-motion__video" autoplay muted loop playsinline preload="none" poster="media/jacobo-obra-original-poster.webp" data-src="media/jacobo-obra-original-inicio.mp4" aria-hidden="true"></video>
+    <span class="hero-wordmark" aria-hidden="true">JACOBO</span>
     <div class="wrap home-hero-grid">
       <div class="hero-intro">
         <p class="eyebrow hero-location"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></svg> Villahermosa, Tabasco</p>
         <h1 id="inicio-titulo">Construcción y soluciones para <em>tu obra</em> en Villahermosa</h1>
-        <p class="lead">Construye o renueva tu espacio, consulta equipo en renta y encuentra orientación inmobiliaria con Jacobo.</p>
-        <div class="button-row"><a class="button button-primary" href="#cotizar">Cotizar mi proyecto</a><a class="button button-secondary" href="maquinaria/index.html">Ver equipos</a></div>
+        <div class="hero-action-panel">
+          <p class="lead">Cotiza una obra, remodelación o diseño. Si ya sabes qué equipo necesitas, revisa las tarifas de renta y consulta disponibilidad.</p>
+          <div class="button-row"><a class="button button-primary" href="#cotizar">Cotizar una obra</a><a class="button button-secondary" href="maquinaria/index.html#catalogo">Ver maquinaria</a></div>
+        </div>
       </div>
     </div>
     <button type="button" class="home-motion__control" data-motion-control data-motion-action="play" aria-label="Reproducir video de fondo" hidden>
@@ -1049,17 +1053,23 @@ h3 { font-size: clamp(1.1rem, 2vw, 1.44rem); letter-spacing: -.034em; }
       <svg class="motion-pause" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 4v12m6-12v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
   </section>
+  <nav class="jacobo-service-nav" aria-label="Servicios de Jacobo"><ul>
+    <li><a href="constructora/index.html"><span class="service-index" aria-hidden="true">01</span> Construcción</a></li>
+    <li><a href="constructora/diseno-de-proyectos/index.html"><span class="service-index" aria-hidden="true">02</span> Diseño</a></li>
+    <li><a href="maquinaria/index.html#catalogo"><span class="service-index" aria-hidden="true">03</span> Maquinaria</a></li>
+    <li><a href="inmobiliaria/index.html"><span class="service-index" aria-hidden="true">04</span> Inmobiliaria</a></li>
+  </ul></nav>
   <section class="section service-section" aria-labelledby="servicios-titulo">
     <div class="wrap">
       <div class="section-head section-head-split"><h2 id="servicios-titulo">¿Qué necesitas para avanzar con tu proyecto?</h2><p>Encuentra el servicio que corresponde a tu obra o consulta.</p></div>
       <ul class="service-entries">
-        <li class="service-entry"><div class="service-photo"><img class="" src="img/interior-excavacion.webp" alt="Excavación entre dos muros con tablones de madera" width="960" height="1200" srcset="img/interior-excavacion-640.webp 640w, img/interior-excavacion.webp 960w" sizes="(max-width: 700px) 25vw, (max-width: 1250px) 30vw, 380px" loading="lazy" decoding="async"></div><h3>Construcción y diseño</h3><p>Dale forma a tu proyecto, amplía o renueva un espacio. Comparte lo que necesitas para definir el alcance de tu obra.</p><a class="text-link" href="constructora/index.html">Conocer servicios de construcción</a></li><li class="service-entry"><div class="service-photo"><img class="" src="img/interior-compactadora.webp" alt="Operador utilizando una compactadora de suelo" width="960" height="1200" srcset="img/interior-compactadora-640.webp 640w, img/interior-compactadora.webp 960w" sizes="(max-width: 700px) 25vw, (max-width: 1250px) 30vw, 380px" loading="lazy" decoding="async"></div><h3>Renta de maquinaria ligera</h3><p>Encuentra equipo para concreto, demolición, compactación, trabajos en altura y mantenimiento.</p><a class="text-link" href="maquinaria/index.html">Explorar equipos en renta</a></li><li class="service-entry"><div class="service-photo"><img class="" src="img/patio-referencia.webp" alt="Fotografía de referencia de una estancia abierta a un patio" width="1200" height="800" srcset="img/patio-referencia-640.webp 640w, img/patio-referencia.webp 1200w" sizes="(max-width: 700px) 25vw, (max-width: 1250px) 30vw, 380px" loading="lazy" decoding="async"></div><h3>Servicios inmobiliarios</h3><p>Cuéntanos qué tipo de inmueble y zona te interesan para consultar las opciones y el siguiente paso.</p><a class="text-link" href="inmobiliaria/index.html">Consultar servicios inmobiliarios</a></li>
+        <li class="service-entry"><div class="service-photo" data-profundidad="foto"><img class="" src="img/interior-excavacion.webp" alt="Excavación entre dos muros con tablones de madera" width="960" height="1200" srcset="img/interior-excavacion-640.webp 640w, img/interior-excavacion.webp 960w" sizes="(max-width: 700px) 90vw, (max-width: 1250px) 30vw, 380px" loading="lazy" decoding="async"></div><h3>Construcción y diseño</h3><p>Dale forma a tu proyecto, amplía o renueva un espacio. Comparte lo que necesitas para definir el alcance de tu obra.</p><a class="text-link" href="constructora/index.html">Conocer servicios de construcción</a></li><li class="service-entry"><div class="service-photo" data-profundidad="foto"><img class="" src="img/interior-compactadora.webp" alt="Operador utilizando una compactadora de suelo" width="960" height="1200" srcset="img/interior-compactadora-640.webp 640w, img/interior-compactadora.webp 960w" sizes="(max-width: 700px) 90vw, (max-width: 1250px) 30vw, 380px" loading="lazy" decoding="async"></div><h3>Renta de maquinaria ligera</h3><p>Encuentra equipo para concreto, demolición, compactación, trabajos en altura y mantenimiento.</p><a class="text-link" href="maquinaria/index.html">Explorar equipos en renta</a></li><li class="service-entry"><div class="service-photo" data-profundidad="foto"><img class="" src="img/patio-referencia.webp" alt="Fotografía de referencia de una estancia abierta a un patio" width="1200" height="800" srcset="img/patio-referencia-640.webp 640w, img/patio-referencia.webp 1200w" sizes="(max-width: 700px) 90vw, (max-width: 1250px) 30vw, 380px" loading="lazy" decoding="async"></div><h3>Servicios inmobiliarios</h3><p>Cuéntanos qué tipo de inmueble y zona te interesan para consultar las opciones y el siguiente paso.</p><a class="text-link" href="inmobiliaria/index.html">Consultar servicios inmobiliarios</a></li>
       </ul>
     </div>
   </section>
   <section class="section editorial-section" aria-labelledby="diseno-titulo">
-    <div class="wrap editorial-grid stage-layout">
-      <div class="editorial-copy"><p class="eyebrow">Construcción y diseño</p><h2 id="diseno-titulo">Tu idea es el punto de partida</h2><p>¿Qué quieres cambiar de tu espacio? La distribución, los materiales y las condiciones de la obra ayudan a definir el alcance. Explora estas referencias y cuéntanos qué tienes en mente.</p><ul class="editorial-links"><li><a class="text-link" href="constructora/diseno-de-proyectos/index.html">Conocer diseño de proyectos</a></li><li><a class="text-link" href="constructora/index.html">Construcción y remodelación</a></li></ul></div>
+    <div class="wrap editorial-grid stage-layout" data-profundidad="foto">
+      <div class="editorial-copy"><p class="eyebrow">Construcción y diseño</p><h2 id="diseno-titulo">Tu idea es el punto de partida</h2><p>¿Qué quieres cambiar de tu espacio? La distribución, los materiales y las condiciones de la obra ayudan a definir el alcance. Explora estas referencias y cuéntanos qué tienes en mente.</p><ul class="editorial-links"><li><a class="text-link" href="constructora/diseno-de-proyectos/index.html">Conocer diseño de proyectos</a></li><li><a class="text-link" href="constructora/diseno-de-proyectos/index.html#maqueta">Explorar el recorrido 3D</a></li><li><a class="text-link" href="constructora/index.html">Construcción y remodelación</a></li></ul></div>
       <fieldset class="stage-viewer">
         <legend class="visually-hidden">Elige una vista del proceso de construcción</legend>
         <div class="stage-grid">
@@ -1602,5 +1612,6 @@ if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-moti
 </script>
 <a class="jacobo-wa" href="https://wa.me/529934752149?text=Hola%2C%20Jacobo.%20Quiero%20informaci%C3%B3n%20para%20una%20cotizaci%C3%B3n." rel="noreferrer" aria-label="Abrir chat de Jacobo en WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 11.5a8.8 8.8 0 0 1-12.9 7.8l-4.6 1.2 1.2-4.4a8.8 8.8 0 1 1 16.3-4.6Z"/><path d="M8.3 8.2c.4 3.3 2.1 5.1 5.6 6.1l1.5-1.1 1.4.9c.2.2.2.6 0 .9-.8 1.1-2 1.2-3.3.8-3.6-1-6.4-3.7-7-7.2-.2-1.1.2-2.2.9-2.5.3-.1.5-.1.7.2l1 1.6-.8 1.1"/></svg><span>WhatsApp</span></a>
 <script src="assets/home-motion.js?v=movil-safari" defer></script>
+<script src="assets/profundidad.js?v=1" defer></script>
 </body>
 </html>

@@ -1,0 +1,22 @@
+/* Movimiento local a la imagen; títulos, fichas, créditos y controles permanecen fijos. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-profundidad="editorial"] > img,
+  [data-profundidad="editorial"] .interior-photo-window > img {
+    transform: perspective(1100px)
+      translate3d(0, clamp(-7px, calc(var(--depth-lift, 0px) * .28), 7px), 0)
+      rotateX(calc(var(--depth-tilt, 0deg) * .25))
+      rotateY(calc(var(--depth-counter, 0deg) * .28))
+      scale(1.10);
+    transform-origin: center;
+    transition: none;
+  }
+  .jacobo-ref__photo-window { overflow: hidden; }
+  [data-profundidad="producto"] .equipment-media > img,
+  [data-profundidad="producto"] > img {
+    transform: perspective(1150px)
+      translate3d(0, clamp(-5px, calc(var(--depth-lift, 0px) * .2), 5px), 0)
+      rotateY(calc(var(--depth-counter, 0deg) * .45));
+    transform-origin: center;
+    transition: none;
+  }
+}
