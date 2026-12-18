@@ -1,94 +1,82 @@
 (() => {
   const hero = document.querySelector('[data-home-motion]');
   const video = hero?.querySelector('video');
-  const button = hero?.querySelector('button[data-motion-control]');
-  if (!video || !button || !video.canPlayType('video/mp4')) return;
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const connection = navigator.connection;
-  const r = hero.getBoundingClientRect();
-  let inView = Math.max(0, Math.min(innerHeight, r.bottom) - Math.max(0, r.top)) >= r.height * .20;
-  let optedIn = false, pausedByVisitor = false, blocked = false, error = false;
-  let pending = false, requestId = 0, watchdog;
-  const preferencesAllow = () => !motion.matches && !connection?.saveData;
-  const visible = () => inView && !document.hidden;
-  video.defaultMuted = video.muted = true;
-  video.playsInline = true;
+  const poster = hero?.querySelector('.home-motion__poster');
+  const control = hero?.querySelector('[data-motion-control]');
+  if (!video?.canPlayType('video/mp4') || !poster || !control) return;
 
-  const show = action => {
-    button.dataset.motionAction = action;
-    const name = action === 'pause' ? 'Pausar video de fondo' : 'Reproducir video de fondo';
-    button.setAttribute('aria-label', name);
-    button.title = name;
-    button.hidden = false;
-  };
-  const offerPlay = () => {
-    if (error || !visible() || !video.paused) return;
-    blocked = true;
-    video.autoplay = false;
-    show('play');
-  };
-  const play = manual => {
-    if (error || !visible() || (!manual && pending)) return;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const desktop = matchMedia('(min-width: 800px) and (any-pointer: fine)');
+  const connection = navigator.connection;
+  const canStartAutomatically = () => desktop.matches && !motion.matches &&
+    !connection?.saveData && !['slow-2g', '2g', '3g'].includes(connection?.effectiveType);
+
+  let inView = false;
+  let manuallyPaused = false;
+  let posterPainted = false;
+  let automaticStartAttempted = false;
+
+  function updateControl(playing) {
+    const label = playing ? 'Pausar video de fondo' : 'Reproducir video de fondo';
+    control.dataset.motionAction = playing ? 'pause' : 'play';
+    control.setAttribute('aria-label', label);
+    control.title = label;
+  }
+
+  function start() {
     if (!video.hasAttribute('src')) video.src = video.dataset.src;
-    const id = ++requestId;
-    pending = true;
-    Promise.resolve(video.play()).catch(e => {
-      if (id === requestId && e?.name !== 'AbortError' && !pausedByVisitor) offerPlay();
-    }).finally(() => { if (id === requestId) pending = false; });
-  };
-  const sync = () => {
-    if (error) return;
-    const allowed = optedIn || preferencesAllow();
-    const playNow = visible() && allowed && !pausedByVisitor && !blocked;
-    video.autoplay = playNow;
-    if (playNow) {
-      if (video.paused) play(false);
-    } else {
+    if (video.ended) video.currentTime = 0;
+    video.play().catch(() => updateControl(false));
+  }
+
+  function sync() {
+    if (!inView || document.hidden || motion.matches) {
       if (!video.paused) video.pause();
-      if (visible() && (!allowed || blocked || pausedByVisitor)) show('play');
+      return;
     }
-  };
-  video.addEventListener('canplay', () => {
-    clearTimeout(watchdog);
-    watchdog = setTimeout(() => {
-      if (video.paused && video.currentTime === 0 && !pausedByVisitor) offerPlay();
-    }, 1800);
+    if (posterPainted && !manuallyPaused && !automaticStartAttempted && canStartAutomatically()) {
+      automaticStartAttempted = true;
+      start();
+    }
+  }
+
+  control.hidden = false;
+  control.addEventListener('click', () => {
+    automaticStartAttempted = true;
+    if (video.paused || video.ended) {
+      manuallyPaused = false;
+      start();
+    } else {
+      manuallyPaused = true;
+      video.pause();
+    }
   });
   video.addEventListener('playing', () => {
-    clearTimeout(watchdog);
-    blocked = false;
-    show('pause');
+    hero.setAttribute('data-video-ready', '');
+    updateControl(true);
   });
+  for (const event of ['pause', 'ended']) video.addEventListener(event, () => updateControl(false));
   video.addEventListener('error', () => {
-    clearTimeout(watchdog);
-    error = true;
-    hero.setAttribute('data-video-failed', '');
-    button.hidden = true;
-  });
-  button.addEventListener('click', () => {
-    if (button.dataset.motionAction === 'pause') {
-      // Cancela cualquier intento anterior y respeta la pausa al volver arriba.
-      requestId++;
-      pending = false;
-      pausedByVisitor = true;
-      video.autoplay = false;
-      video.pause();
-      show('play');
-    } else {
-      optedIn = true;
-      pausedByVisitor = blocked = false;
-      // El navegador debe recibir play() dentro del clic, no tras un temporizador.
-      play(true);
-    }
+    hero.removeAttribute('data-video-ready');
+    control.hidden = true;
   });
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting && entry.intersectionRatio >= .20;
+      inView = entry.intersectionRatio >= .2;
       sync();
-    }, {threshold: [.20]}).observe(hero);
+    }, { threshold: [.2] }).observe(hero);
   }
   document.addEventListener('visibilitychange', sync);
-  motion.addEventListener?.('change', sync);
+  motion.addEventListener?.('change', () => {
+    if (motion.matches) hero.removeAttribute('data-video-ready');
+    sync();
+  });
+  desktop.addEventListener?.('change', sync);
   connection?.addEventListener?.('change', sync);
-  sync();
+
+  const waitForPoster = poster.decode ? poster.decode().catch(() => {}) : Promise.resolve();
+  waitForPoster.then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
+    posterPainted = true;
+    sync();
+  })));
 })();

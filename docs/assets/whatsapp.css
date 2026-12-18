@@ -34,3 +34,11 @@ html { scroll-padding-bottom: calc(4.75rem + var(--jacobo-wa-gap)); }
   .jacobo-wa > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   body:has(.lead-form :is(input, select, textarea):focus) .jacobo-wa { display: none; }
 }
+
+.jacobo-wa[data-cta-inline]:not(:focus-visible) { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .jacobo-wa { transition: background-color .18s ease; }
+}
+@media (max-width: 520px) {
+  body:has(.lead-form :is(input, select, textarea):focus) .jacobo-wa:not(:focus-visible) { visibility: hidden; }
+}

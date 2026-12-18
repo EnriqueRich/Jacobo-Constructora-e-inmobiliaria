@@ -1,92 +1,99 @@
-/* Fondo de Inicio. El contenido y los CTA no dependen del video. */
 .home-hero.home-hero-motion {
+  position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow: clip;
   color: #fff;
-  background: #283324 url('../media/jacobo-obra-original-poster.webp') 50% 57% / cover no-repeat;
+  background: #253222;
 }
-.home-hero-motion .home-motion__video {
+
+.home-motion__poster,
+.home-motion__video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 57%;
+  object-position: 60% 50%;
   pointer-events: none;
 }
-.home-hero-motion[data-video-failed] .home-motion__video { visibility: hidden; }
+
+.home-motion__video { opacity: 0; }
+[data-video-ready] .home-motion__video { opacity: 1; }
+
 .home-hero-motion::after {
   content: '';
   position: absolute;
-  z-index: 0;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, rgba(20,28,18,.89), rgba(20,28,18,.82) 43%, rgba(20,28,18,.29) 78%, rgba(20,28,18,.12));
+  background:
+    linear-gradient(90deg, #141c14e8 0%, #141c14ab 48%, #141c1422 82%),
+    linear-gradient(0deg, #141c14b8 0%, #141c1430 54%, transparent 100%);
 }
+
 .home-hero-motion .home-hero-grid {
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: center;
-  box-sizing: border-box;
-  min-height: clamp(30rem, 69svh, 42rem);
-  padding-block: clamp(4.75rem, 7vw, 6.2rem) clamp(3.8rem, 7vw, 5.4rem);
+  display: flex;
+  align-items: end;
+  min-height: clamp(32rem, 72svh, 48rem);
+  padding-block: clamp(4.5rem, 11vw, 8rem) clamp(2.65rem, 7vw, 5.5rem);
 }
-.home-hero-motion .hero-intro h1 { max-width: 16ch; }
-.home-hero-motion .hero-intro h1 em { color: #e0edb0; }
-.home-hero-motion .hero-intro .lead { color: #f1f4eb; max-width: 43ch; }
-.home-hero-motion .hero-location { color: #e6f0c1; }
-.home-hero-motion .button-primary { background: #e2ecb8; border-color: #e2ecb8; color: #202b15; }
-.home-hero-motion .button-primary:hover { background: #f2f7df; border-color: #f2f7df; }
-.home-hero-motion .button-secondary { color: #fff; border-color: #eef3e3; background: #1c261bbe; }
-.home-hero-motion .button-secondary:hover { background: #263325; }
+
+.home-hero-motion .hero-intro {
+  display: grid;
+  justify-items: start;
+  align-content: end;
+  gap: clamp(.8rem, 1.8vw, 1.25rem);
+}
+
+.home-hero-motion .hero-intro h1 {
+  max-width: min(17ch, 100%);
+  font-size: clamp(2.7rem, 6.4vw, 6.15rem);
+  line-height: .98;
+  text-wrap: initial;
+}
+
+.home-hero-motion .hero-intro h1 em { color: #e4efbb; }
+.home-hero-motion .hero-intro .lead { color: #f7f8f2; max-width: 43ch; }
+.home-hero-motion .hero-location { color: #e8f0d3; }
+.home-hero-motion .hero-action-panel { display: grid; gap: 1.35rem; }
+.home-hero-motion .button-primary { background: #e7f0c7; border-color: #e7f0c7; color: #233117; }
+.home-hero-motion .button-primary:hover { background: #fff; border-color: #fff; }
 .home-hero-motion :is(.button, .home-motion__control):focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
-.home-hero-motion .home-motion__control {
+
+.home-motion__control {
   position: absolute;
   z-index: 2;
-  inset-inline-end: max(.8rem, calc((100% - 75rem)/2));
-  top: .75rem;
+  inset-inline-end: max(var(--gutter), calc((100% - var(--container)) / 2));
+  inset-block-start: clamp(.9rem, 2.5vw, 2rem);
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 0;
+  border: 1px solid #e3edda;
   border-radius: 50%;
-  background: transparent;
+  background: #212b20dd;
   color: #fff;
 }
-.home-hero-motion .home-motion__control::before {
-  content: '';
-  position: absolute;
-  inset: 5px;
-  border: 1px solid #e2ead4;
-  border-radius: 50%;
-  background: #202b1df0;
-}
-.home-hero-motion .home-motion__control:hover::before { background: #3b4e35; }
-.home-hero-motion .home-motion__control svg { position: relative; }
+.home-motion__control:hover { background: #3b4e35; }
 .home-motion__control[data-motion-action="play"] .motion-pause,
 .home-motion__control[data-motion-action="pause"] .motion-play { display: none; }
-@media (min-width: 900px) {
-  .home-hero.home-hero-motion { background: #293428; }
-  .home-hero-motion::before,
-  .home-hero-motion .home-motion__video {
-    inset: 0 0 0 auto;
-    width: 72%;
-    object-position: 50% 43%;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 26%);
-    mask-image: linear-gradient(to right, transparent, #000 26%);
-  }
-  .home-hero-motion::before {
-    content: '';
-    position: absolute;
-    background: url('../media/jacobo-obra-original-poster.webp') 50% 43% / cover no-repeat;
-    pointer-events: none;
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-motion__video { transition: opacity .29s ease; }
+  .home-hero-motion .hero-intro { animation: hero-open .58s cubic-bezier(.2,.65,.3,1) both; }
+  @keyframes hero-open {
+    from { opacity: .86; transform: translateY(9px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 }
-@media (max-width: 700px) {
-  .home-hero-motion::after { background: linear-gradient(90deg, rgba(20,28,18,.89), rgba(20,28,18,.80) 68%, rgba(20,28,18,.58)); }
-  .home-hero-motion .home-hero-grid { min-height: min(32rem, 80svh); }
+
+@media (max-width: 760px) {
+  .home-motion__poster,
+  .home-motion__video { object-position: 70% 50%; }
+  .home-hero-motion::after { background: linear-gradient(0deg, #141c14f5 0%, #141c14d9 46%, #141c146b 79%, #141c1438); }
+  .home-hero-motion .home-hero-grid { min-height: clamp(29rem, 68svh, 36rem); padding-block: 5.6rem 2.35rem; }
+  .home-hero-motion .hero-intro h1 { font-size: clamp(2.4rem, 8.8vw, 4.35rem); }
+  .home-hero-motion .hero-action-panel { gap: 1.05rem; }
 }
