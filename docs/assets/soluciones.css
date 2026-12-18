@@ -1,0 +1,228 @@
+.solutions-section {
+  --solutions-gap: clamp(.85rem, 2vw, 1.45rem);
+}
+
+.solutions-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .7fr);
+  gap: .9rem clamp(1.2rem, 5vw, 4rem);
+  align-items: end;
+  padding-block-start: clamp(1.1rem, 2.4vw, 1.8rem);
+  margin-block-end: clamp(1.4rem, 3.3vw, 2.7rem);
+  border-block-start: 1px solid var(--line);
+}
+
+.solutions-intro h2 { max-inline-size: 20ch; }
+.solutions-intro p { max-inline-size: 45ch; color: var(--muted); }
+
+.solutions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--solutions-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.solutions-grid--works { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.solution-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+  min-inline-size: 0;
+  padding: .55rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-media);
+  background: var(--canvas-wash);
+  transition: border-color .2s var(--ease), background-color .2s var(--ease);
+}
+
+.solution-card:target {
+  border-color: var(--olive);
+  outline: 2px solid var(--olive);
+  outline-offset: 3px;
+}
+
+.solution-media {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: calc(var(--radius-media) - .38rem);
+  background: var(--line);
+}
+
+.solution-media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center var(--solution-focus, 50%);
+  transition: transform .55s var(--ease);
+}
+
+.solution-media--equipment { --solution-focus: 64%; }
+.solution-media--plans { --solution-focus: 40%; }
+
+.solution-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .55rem;
+  padding: clamp(.7rem, 1.65vw, 1.3rem);
+}
+
+.solution-copy h3 { font-size: clamp(1.24rem, 2.3vw, 1.67rem); }
+.solution-copy p { max-inline-size: 46ch; color: var(--muted); }
+.solution-copy .solution-credit { font-size: .82rem; }
+
+.solution-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .7rem;
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  margin-block-start: auto;
+  padding-block-start: .45rem;
+  border-block-start: 1px solid var(--line);
+  color: var(--olive-dark);
+  font-weight: 700;
+}
+
+.solution-copy p:last-of-type { margin-block-end: .45rem; }
+.solution-link span { font-size: 1.25rem; line-height: 1; }
+.solution-card:focus-within { border-color: var(--olive); background: var(--olive-soft); }
+
+@media (hover: hover) {
+  .solution-card:hover { border-color: var(--olive); background: var(--olive-soft); }
+  .solution-card:hover .solution-media img { transform: scale(1.035); }
+}
+
+.jacobo-figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.6rem, 2vw, 1.15rem);
+  margin: 0;
+  padding: 0;
+}
+
+.about-preview .jacobo-figures { margin-block-start: clamp(1.25rem, 4vw, 3rem); margin-inline: auto; }
+
+.jacobo-figures > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(.6rem, 2.6vw, 1.65rem);
+  min-inline-size: 0;
+  padding: clamp(1rem, 2.5vw, 1.65rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-media);
+  background: var(--canvas-wash);
+}
+
+.jacobo-figures > div:nth-child(even) { background: var(--olive-soft); }
+.jacobo-figures dt { font-weight: 650; line-height: 1.3; }
+.jacobo-figures dd {
+  order: -1;
+  margin: 0;
+  font-size: clamp(2.35rem, 4.8vw, 4.25rem);
+  line-height: 1;
+  letter-spacing: -.065em;
+  font-variant-numeric: tabular-nums;
+}
+
+.work-evidence {
+  padding: clamp(1.2rem, 4vw, 3.25rem);
+  border-radius: var(--radius-media);
+  background: var(--footer);
+  color: #f8f9ef;
+}
+
+.work-evidence .solutions-intro { border-color: #6b775f; }
+.work-evidence .solutions-intro p { color: #e3ebd9; }
+.work-evidence-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) repeat(2, minmax(0, 1fr));
+  gap: clamp(.75rem, 2vw, 1.2rem);
+}
+
+.work-evidence-grid figure {
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  background: var(--olive-soft);
+}
+
+.work-evidence-grid figure:nth-child(even) { background: var(--canvas); }
+.work-evidence-grid figure[id] { scroll-margin-block-start: 1rem; }
+.work-evidence-grid img {
+  inline-size: 100%;
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+  object-position: center 45%;
+}
+.work-evidence-grid figure:first-child img { object-position: center 36%; }
+
+@media (min-width: 64.01rem) {
+  .work-evidence-grid img { block-size: clamp(11rem, 18vw, 16rem); aspect-ratio: auto; }
+}
+
+.work-evidence-grid figcaption {
+  display: grid;
+  gap: .25rem;
+  padding: clamp(.8rem, 1.8vw, 1.25rem);
+  line-height: 1.47;
+}
+
+.work-evidence-grid figcaption strong { font-size: 1.1rem; }
+.work-evidence-grid figcaption span { color: var(--muted); }
+
+.inquiry-examples { padding-block-start: 0; }
+.inquiry-examples-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.75rem, 2vw, 1.2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inquiry-examples-grid li {
+  display: grid;
+  align-content: start;
+  gap: .55rem;
+  padding: clamp(1rem, 2.4vw, 1.7rem);
+  border: 1px solid #6b775f;
+  border-radius: var(--radius-control);
+  background: #354238;
+}
+
+.inquiry-examples-grid li:nth-child(3n + 1) {
+  color: var(--ink);
+  border-color: var(--olive-soft);
+  background: var(--olive-soft);
+}
+
+.inquiry-examples-grid .eyebrow { color: inherit; }
+.inquiry-examples-grid li p:last-child { max-inline-size: 46ch; font-size: clamp(1rem, 1.65vw, 1.24rem); }
+
+@media (max-width: 64rem) {
+  .solutions-grid, .work-evidence-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work-evidence-grid figure:first-child { grid-column: 1 / -1; }
+  .work-evidence-grid figure:first-child img { aspect-ratio: 2 / 1; }
+}
+
+@media (max-width: 39rem) {
+  .solutions-intro, .solutions-grid, .work-evidence-grid, .inquiry-examples-grid { grid-template-columns: minmax(0, 1fr); }
+  .work-evidence-grid figure:first-child img { aspect-ratio: 16 / 11; }
+  .jacobo-figures { gap: .35rem; }
+  .jacobo-figures > div { padding: .75rem .52rem; }
+  .jacobo-figures dt { font-size: .83rem; overflow-wrap: anywhere; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solution-card, .solution-media img { transition: none; }
+  .solution-card:hover .solution-media img { transform: none; }
+}

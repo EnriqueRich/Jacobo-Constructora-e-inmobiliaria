@@ -26,6 +26,39 @@
 .guide-index-grid > li:not(:first-child) .guide-card-copy { padding-block: .2rem 0; }
 .guide-index-grid > li:not(:first-child) h2 { margin-inline-end: 0; }
 
+[data-layout="guides"] .guide-index .guide-feature > .guide-card {
+  display: grid;
+  grid-template: minmax(clamp(19rem, 42vw, 32rem), auto) / minmax(0, 1fr);
+  align-items: end;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius-media);
+}
+
+[data-layout="guides"] .guide-index .guide-feature .guide-cover {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  block-size: 100%;
+  aspect-ratio: auto;
+}
+
+[data-layout="guides"] .guide-feature .guide-cover img { object-position: center 60%; }
+[data-layout="guides"] .guide-feature .guide-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(17, 23, 15, .97), rgba(17, 23, 15, .73) 39%, transparent 83%);
+}
+
+[data-layout="guides"] .guide-index .guide-feature .guide-card-copy {
+  max-inline-size: 42rem;
+  padding: clamp(1.15rem, 3.5vw, 2.75rem);
+}
+
+[data-layout="guides"] .guide-feature .guide-summary { max-inline-size: 44ch; }
+
 .guide-article-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; gap: clamp(1.5rem, 5vw, 5rem); margin-block: clamp(1.4rem, 3vw, 2.5rem) clamp(2rem, 5vw, 4.3rem); }
 .guide-article-head h1 { margin-block: .7rem 1rem; font: 500 clamp(2.5rem, 4.9vw, 4.4rem)/1 var(--font-serif); letter-spacing: -.055em; }
 .guide-article-head .guide-cover { aspect-ratio: 5 / 4; }

@@ -47,10 +47,12 @@ if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-moti
   }, { rootMargin: '0px 0px -6% 0px' });
   document.querySelectorAll(revealTargets.join(', ')).forEach(element => observer.observe(element));
 }
-// Si el formulario o el botón de cotización está a la vista, libera espacio.
+// Deja libres los controles de cotización que ya están a la vista.
 const whatsappButton = document.querySelector('.jacobo-wa');
 if (whatsappButton && 'IntersectionObserver' in window) {
-  const inlineActions = document.querySelectorAll('[data-primary-action], .lead-form [data-lead-submit]');
+  const inlineActions = document.querySelectorAll(
+    '[data-primary-action], .lead-form [data-lead-submit], .contact-module .form-field :is(input, select, textarea)'
+  );
   const visibleActions = new Set();
   const visibility = new IntersectionObserver(entries => {
     for (const entry of entries) {

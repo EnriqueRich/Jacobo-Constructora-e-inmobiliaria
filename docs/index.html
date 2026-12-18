@@ -38,6 +38,8 @@
   <link rel="preload" as="image" href="media/portada-movimiento.webp" fetchpriority="high">
   <link rel="stylesheet" href="assets/home-motion.css?v=fluidez-1">
   <link rel="stylesheet" href="assets/jacobo-editorial.css?v=fluidez-1">
+  <link rel="stylesheet" href="assets/contacto-editorial.css">
+  <link rel="stylesheet" href="assets/soluciones.css">
 </head><body><div class="review-label">Vista previa de Jacobo · Demostración</div><a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header" data-header><div class="wrap header-inner">
     <a class="brand" href="index.html" aria-label="Jacobo Constructora e Inmobiliaria, inicio"><img src="img/jacobo-marca.webp" width="480" height="270" alt="Jacobo Constructora e Inmobiliaria"></a>
@@ -65,11 +67,64 @@
       <svg class="motion-pause" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 4v12m6-12v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
   </section>
-  <section class="section service-section" aria-labelledby="servicios-titulo">
+  <section class="section service-section solutions-section" aria-labelledby="servicios-titulo">
     <div class="wrap">
-      <div class="section-head section-head-split"><h2 id="servicios-titulo">Servicios para tu proyecto</h2><p>Construcción y remodelación, renta de maquinaria ligera y servicios inmobiliarios en Villahermosa.</p></div>
-      <ul class="service-entries">
-        <li class="service-entry"><div class="service-photo"><img class="" src="img/interior-excavacion.webp" alt="Excavación entre dos muros con tablones de madera" width="960" height="1200" srcset="img/interior-excavacion-640.webp 640w, img/interior-excavacion.webp 960w" sizes="(max-width: 700px) 90vw, (max-width: 1250px) 30vw, 380px" loading="lazy" decoding="async"></div><h3>Construcción y diseño</h3><p>Dale forma a tu proyecto, amplía o renueva un espacio. Comparte lo que necesitas para definir el alcance de tu obra.</p><a class="text-link" href="constructora/index.html">Conocer servicios de construcción</a></li><li class="service-entry"><div class="service-photo"><img class="" src="img/interior-compactadora.webp" alt="Operador utilizando una compactadora de suelo" width="960" height="1200" srcset="img/interior-compactadora-640.webp 640w, img/interior-compactadora.webp 960w" sizes="(max-width: 700px) 90vw, (max-width: 1250px) 30vw, 380px" loading="lazy" decoding="async"></div><h3>Renta de maquinaria ligera</h3><p>Encuentra equipo para concreto, demolición, compactación, trabajos en altura y mantenimiento.</p><a class="text-link" href="maquinaria/index.html">Explorar equipos en renta</a></li><li class="service-entry"><div class="service-photo"><img class="" src="img/patio-referencia.webp" alt="Fotografía de referencia de una estancia abierta a un patio" width="1200" height="800" srcset="img/patio-referencia-640.webp 640w, img/patio-referencia.webp 1200w" sizes="(max-width: 700px) 90vw, (max-width: 1250px) 30vw, 380px" loading="lazy" decoding="async"></div><h3>Servicios inmobiliarios</h3><p>Cuéntanos qué tipo de inmueble y zona te interesan para consultar las opciones y el siguiente paso.</p><a class="text-link" href="inmobiliaria/index.html">Consultar servicios inmobiliarios</a></li>
+      <header class="solutions-intro">
+        <h2 id="servicios-titulo">Soluciones de construcción para cada espacio</h2>
+        <p>Desde el diseño y la obra hasta la renta de equipo o la búsqueda de un inmueble, encuentra el punto de partida para tu proyecto en Villahermosa.</p>
+      </header>
+      <ul class="solutions-grid" role="list">
+        <li class="solution-card">
+          <div class="solution-media"><img src="img/obra-construccion-560.webp" srcset="img/obra-construccion-560.webp 560w, img/obra-construccion.webp 1080w" sizes="(max-width: 620px) 88vw, (max-width: 1024px) 44vw, 370px" width="1080" height="810" alt="Estructura metálica y piso en una obra en proceso" loading="lazy" decoding="async"></div>
+          <div class="solution-copy">
+            <h3>Construcción desde cero</h3>
+            <p>Si tienes un terreno o un proyecto por desarrollar, comparte el uso del inmueble, la ubicación y los planos disponibles.</p>
+            <a class="solution-link" href="constructora/index.html#construccion">Explorar construcción <span aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+        <li class="solution-card">
+          <div class="solution-media solution-media--equipment"><img src="img/interior-compactadora-640.webp" srcset="img/interior-compactadora-640.webp 640w, img/interior-compactadora.webp 960w" sizes="(max-width: 620px) 88vw, (max-width: 1024px) 44vw, 370px" width="960" height="1200" alt="Operador usando una compactadora de suelo" loading="lazy" decoding="async"></div>
+          <div class="solution-copy">
+            <h3>Renta de maquinaria ligera</h3>
+            <p>Elige equipo para concreto, demolición, compactación, altura o mantenimiento.</p>
+            <a class="solution-link" href="maquinaria/index.html#catalogo">Explorar el catálogo <span aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+        <li class="solution-card">
+          <div class="solution-media"><img src="img/patio-referencia-640.webp" srcset="img/patio-referencia-640.webp 640w, img/patio-referencia.webp 1200w" sizes="(max-width: 620px) 88vw, (max-width: 1024px) 44vw, 370px" width="1200" height="800" alt="Estancia abierta a un patio interior" loading="lazy" decoding="async"></div>
+          <div class="solution-copy">
+            <h3>Servicios inmobiliarios</h3>
+            <p>Comparte el tipo de inmueble, la zona y la operación que te interesa consultar.</p>
+          <p class="solution-credit">Referencia visual de un inmueble</p>
+            <a class="solution-link" href="inmobiliaria/index.html">Explorar servicios inmobiliarios <span aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+        <li class="solution-card">
+          <div class="solution-media"><img src="img/obra-remodelacion-560.webp" srcset="img/obra-remodelacion-560.webp 560w, img/obra-remodelacion.webp 960w" sizes="(max-width: 620px) 88vw, (max-width: 1024px) 44vw, 370px" width="960" height="720" alt="Personal trabajando junto a un muro y una excavación" loading="lazy" decoding="async"></div>
+          <div class="solution-copy">
+            <h3>Remodelación y ampliación</h3>
+            <p>Cuéntanos qué ambientes quieres renovar, qué áreas buscas ampliar y cómo usas el espacio.</p>
+            <a class="solution-link" href="constructora/index.html#remodelacion">Explorar remodelación y ampliación <span aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+        <li class="solution-card">
+          <div class="solution-media"><img src="img/obra-acabados-560.webp" srcset="img/obra-acabados-560.webp 560w, img/obra-acabados.webp 1080w" sizes="(max-width: 620px) 88vw, (max-width: 1024px) 44vw, 370px" width="1080" height="810" alt="Cocina con carpintería de madera y luminarias colgantes" loading="lazy" decoding="async"></div>
+          <div class="solution-copy">
+            <h3>Acabados y mantenimiento</h3>
+            <p>Define qué áreas necesitan conservación, mejoras o acabados para revisar los trabajos aplicables.</p>
+          <p class="solution-credit">Referencia visual de acabados</p>
+            <a class="solution-link" href="constructora/index.html#acabados">Explorar acabados y mantenimiento <span aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+        <li class="solution-card">
+          <div class="solution-media"><img src="img/obra-diseno-560.webp" srcset="img/obra-diseno-560.webp 560w, img/obra-diseno.webp 1120w" sizes="(max-width: 620px) 88vw, (max-width: 1024px) 44vw, 370px" width="1120" height="840" alt="Visualización de la fachada de un edificio de varios niveles" loading="lazy" decoding="async"></div>
+          <div class="solution-copy">
+            <h3>Diseño de proyectos</h3>
+            <p>Ordena prioridades, referencias y necesidades de distribución para orientar el diseño de tu proyecto.</p>
+          <p class="solution-credit">Visualización de diseño</p>
+            <a class="solution-link" href="constructora/diseno-de-proyectos/index.html">Conocer el servicio de diseño <span aria-hidden="true">↗</span></a>
+          </div>
+        </li>
       </ul>
     </div>
   </section>
@@ -116,8 +171,16 @@
   <section class="section about-preview" aria-labelledby="jacobo-titulo">
     <div class="wrap editorial-grid about-grid">
       <div class="editorial-copy"><p class="eyebrow">Jacobo Constructora e Inmobiliaria</p><h2 id="jacobo-titulo">Tres servicios para acompañar tu proyecto</h2><p>En Villahermosa, Jacobo reúne construcción y remodelación, renta de equipo ligero y servicios inmobiliarios. Cada consulta se orienta según el alcance y las condiciones del servicio.</p><a class="text-link" href="nosotros/index.html">Conocer a Jacobo</a></div>
-      <figure class="editorial-photo media-frame"><img class="" src="img/obra-hero.webp" alt="Personal con casco y chaleco entre los materiales de una obra en proceso" width="1440" height="1080" srcset="img/obra-hero-xs.webp 480w, img/obra-hero-sm.webp 720w, img/obra-hero.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1280px) 54vw, 680px" loading="lazy" decoding="async"><figcaption>Jacobo en obra</figcaption></figure>
+      <figure class="editorial-photo media-frame">
+        <img src="img/edificio-tamulte-560.webp" srcset="img/edificio-tamulte-560.webp 560w, img/edificio-tamulte.webp 1080w" sizes="(max-width: 760px) 88vw, 600px" width="1080" height="930" alt="Fachada del Edificio Tamulté durante la obra, con escaleras exteriores y balcones" loading="lazy" decoding="async">
+        <figcaption><a href="nosotros/index.html#edificio-tamulte">Edificio Tamulté · Registro de obra</a></figcaption>
+      </figure>
     </div>
+    <dl class="wrap jacobo-figures" aria-label="Jacobo en cifras">
+      <div><dt>Áreas de servicio</dt><dd>3</dd></div>
+      <div><dt>Líneas de construcción</dt><dd>4</dd></div>
+      <div><dt>Equipos en el catálogo</dt><dd>11</dd></div>
+    </dl>
   </section>
   <section class="section guide-highlights" aria-labelledby="titulo-guias"><div class="wrap">
     <div class="guide-section-head"><h2 id="titulo-guias">Guías y consejos</h2><a class="text-link" href="blog/index.html">Ver todas las guías</a></div>
@@ -137,6 +200,32 @@
       <h3 id="guia-de-la-idea-al-alcance-del-diseno">De la idea al proyecto de diseño</h3>
       <p class="guide-summary">Cómo traducir tus referencias y la rutina del espacio en necesidades, entregables y decisiones de diseño.</p>
     </div></a></li></ul></div></section>
+  <section class="section inquiry-examples" aria-labelledby="ejemplos-titulo">
+    <div class="wrap work-evidence">
+      <header class="solutions-intro">
+        <h2 id="ejemplos-titulo">¿Con qué idea llegas a Jacobo?</h2>
+        <p>Consultas ficticias que ilustran cómo puedes plantear tu proyecto, tu búsqueda o la renta de equipo.</p>
+      </header>
+      <ul class="inquiry-examples-grid" role="list">
+        <li>
+          <p class="eyebrow">Remodelación</p>
+          <p>«Quiero abrir la cocina hacia el comedor. ¿Qué medidas o fotos les puedo compartir para saber por dónde empezar?»</p>
+        </li>
+        <li>
+          <p class="eyebrow">Diseño de proyectos</p>
+          <p>«Ya tengo un terreno y varias ideas. Necesito ordenar la distribución antes de decidir qué construir.»</p>
+        </li>
+        <li>
+          <p class="eyebrow">Renta de maquinaria</p>
+          <p>«Tengo que compactar un patio y el acceso es angosto. ¿Qué datos necesitan para recomendarme un equipo?»</p>
+        </li>
+        <li>
+          <p class="eyebrow">Inmobiliaria</p>
+          <p>«Busco un local en Villahermosa. Tengo dos zonas en mente y necesito espacio para carga y descarga.»</p>
+        </li>
+      </ul>
+    </div>
+  </section>
   <section class="section faq-section" aria-labelledby="preguntas-titulo">
     <div class="wrap faq-grid">
       <div class="section-head">
@@ -155,28 +244,38 @@
       </div>
     </div>
   </section>
-  <section class="section home-quote" id="cotizar" tabindex="-1" aria-labelledby="cotizar-titulo">
+  <section class="section home-quote contact-module" id="cotizar" tabindex="-1" aria-labelledby="cotizar-titulo">
     <div class="quote-photo-backdrop" aria-hidden="true"><img class="" src="img/obra-construccion.webp" alt="" width="1080" height="810" loading="lazy" decoding="async"></div>
     <div class="wrap home-quote-grid">
       <div class="home-quote-intro">
-        <p class="eyebrow">Villahermosa, Tabasco</p>
         <h2 id="cotizar-titulo">Hablemos de tu próximo proyecto</h2>
-        <p>Cuéntanos si necesitas construir, renovar, rentar equipo o consultar por un inmueble. Con esa información podemos revisar el alcance y orientarte sobre el siguiente paso.</p>
+        <p class="contact-summary">Cuéntanos qué quieres construir, qué equipo necesitas o qué tipo de inmueble buscas. Revisamos tu consulta contigo.</p>
+        <dl class="contact-directory">
+          <div class="contact-detail">
+            <dt><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.2 3.5h2l1.2 4.3-2 1.4a13 13 0 0 0 6.4 6.4l1.4-2 4.3 1.2v2c0 1.8-1.4 3.3-3.3 3.3-6.7 0-13.3-6.6-13.3-13.3 0-1.9 1.5-3.3 3.3-3.3Z"/></svg>Teléfono y WhatsApp</dt>
+            <dd><a href="tel:+529934752149">+52 993 475 2149</a></dd>
+          </div>
+          <div class="contact-detail">
+            <dt><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Correo electrónico</dt>
+            <dd><a href="mailto:jacoboconstructorainmobiliaria@gmail.com">jacoboconstructora<wbr>inmobiliaria<wbr>@gmail.com</a></dd>
+          </div>
+          <div class="contact-detail contact-detail-location">
+            <dt><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></svg>Ubicación</dt>
+            <dd>Villahermosa, Tabasco</dd>
+          </div>
+        </dl>
       </div>
       <div class="lead-panel">
     <h3>Solicita una cotización</h3>
-    <p class="jacobo-wa-tip" id="inicio-wa-help">Abriremos WhatsApp con estos datos en un mensaje listo para revisar. Tú decides si lo envías. No incluyas datos sensibles.</p>
+    <p class="jacobo-wa-tip" id="inicio-wa-help">Preparamos tu mensaje en WhatsApp para que lo revises antes de enviarlo. Evita compartir datos sensibles.</p>
     <p data-jacobo-privacidad-formulario class="form-note">Consulta el <a href="aviso-de-privacidad/index.html">aviso de privacidad</a> antes de compartir datos.</p>
     <form action="#" method="post" class="lead-form" data-lead-form="home" data-capture-mode="whatsapp" aria-describedby="inicio-wa-help">
-      <div class="form-field"><label for="inicio-service">¿Qué servicio te interesa?</label><select id="inicio-service" name="service" aria-describedby="inicio-service-error" required><option value="" selected>Elige un servicio</option><option value="construccion">Construcción y diseño</option><option value="maquinaria">Renta de maquinaria</option><option value="inmobiliaria">Servicios inmobiliarios</option></select><span class="field-error" id="inicio-service-error" data-field-error="service" hidden></span></div>
-      <div class="form-grid"><div class="form-field"><label for="inicio-name">Nombre (opcional)</label>
-    <input name="name" id="inicio-name" type="text" aria-describedby="inicio-name-error" maxlength="100" autocomplete="name" value="">
-    <span class="field-error" id="inicio-name-error" data-field-error="name" hidden></span></div></div>
-      
-      
+      <div class="form-grid">
+        <div class="form-field"><label for="inicio-service">¿Qué servicio te interesa?</label><select id="inicio-service" name="service" aria-describedby="inicio-service-error" required><option value="" selected>Elige un servicio</option><option value="construccion">Construcción y diseño</option><option value="maquinaria">Renta de maquinaria</option><option value="inmobiliaria">Servicios inmobiliarios</option></select><span class="field-error" id="inicio-service-error" data-field-error="service" hidden></span></div>
+        <div class="form-field"><label for="inicio-name">Nombre (opcional)</label><input name="name" id="inicio-name" type="text" aria-describedby="inicio-name-error" maxlength="100" autocomplete="name" value=""><span class="field-error" id="inicio-name-error" data-field-error="name" hidden></span></div>
+      </div>
       <div class="form-field"><label for="inicio-message">¿Qué necesitas?</label><textarea id="inicio-message" name="message" maxlength="600" rows="4" aria-describedby="inicio-message-error" required></textarea><span class="field-error" id="inicio-message-error" data-field-error="message" hidden></span></div>
       <div class="form-trap" aria-hidden="true"><label>Deja este campo vacío <input name="website" autocomplete="off" tabindex="-1"></label></div>
-      
       <div class="button-row"><button type="submit" class="button button-primary" data-lead-submit disabled>Continuar en WhatsApp</button></div>
       <p class="form-status" data-form-status role="status" aria-live="polite" tabindex="-1" hidden></p>
     </form>
@@ -199,7 +298,7 @@
       <a href="politica-de-cookies/index.html">Política de cookies</a>
     </nav>
   </div></footer>
-<script src="assets/site.js?v=fluidez-1" defer></script>
+<script src="assets/site.js?v=fluidez-2" defer></script>
 <script src="assets/flows.js?v=fluidez-1" defer></script>
 <a class="jacobo-wa" href="https://wa.me/529934752149?text=Hola%2C%20Jacobo.%20Quiero%20informaci%C3%B3n%20para%20una%20cotizaci%C3%B3n." rel="noreferrer" aria-label="Abrir chat de Jacobo en WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 11.5a8.8 8.8 0 0 1-12.9 7.8l-4.6 1.2 1.2-4.4a8.8 8.8 0 1 1 16.3-4.6Z"/><path d="M8.3 8.2c.4 3.3 2.1 5.1 5.6 6.1l1.5-1.1 1.4.9c.2.2.2.6 0 .9-.8 1.1-2 1.2-3.3.8-3.6-1-6.4-3.7-7-7.2-.2-1.1.2-2.2.9-2.5.3-.1.5-.1.7.2l1 1.6-.8 1.1"/></svg><span>WhatsApp</span></a>
 <script src="assets/home-motion.js?v=fluidez-1" defer></script>

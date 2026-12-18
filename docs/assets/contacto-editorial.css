@@ -1,0 +1,113 @@
+.home-quote.contact-module .home-quote-grid {
+  align-items: start;
+}
+
+.contact-sidebar {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.contact-summary {
+  max-inline-size: 44ch;
+}
+
+.contact-sidebar > .contact-summary {
+  color: var(--muted);
+}
+
+.contact-directory {
+  display: grid;
+  gap: .5rem;
+  inline-size: 100%;
+  margin: .15rem 0 0;
+}
+
+.contact-detail {
+  position: relative;
+  display: grid;
+  min-inline-size: 0;
+  min-block-size: 4rem;
+  align-content: center;
+  gap: .15rem;
+  padding: .65rem 1rem .65rem 3.95rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+.contact-detail-location {
+  background: var(--olive-soft);
+}
+
+.contact-detail dt {
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.contact-detail dt svg {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: .7rem;
+  translate: 0 -50%;
+  inline-size: 2.45rem;
+  block-size: 2.45rem;
+  padding: .55rem;
+  border-radius: .45rem;
+  background: var(--olive-dark);
+  color: var(--white);
+  pointer-events: none;
+}
+
+.contact-detail dd {
+  margin: 0;
+  font-weight: 700;
+  font-size: .96rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.contact-detail a {
+  text-decoration-color: var(--olive);
+  text-decoration-thickness: 1px;
+}
+
+.contact-detail a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: .65rem;
+  content: '';
+}
+
+.contact-detail a:focus-visible {
+  outline: none;
+}
+
+.contact-detail a:focus-visible::after {
+  outline: 3px solid var(--olive-dark);
+  outline-offset: -4px;
+}
+
+.contact-module .lead-panel {
+  border-radius: .85rem;
+  box-shadow: 0 .45rem 1.4rem rgb(28 37 20 / .12);
+}
+
+.contact-module .lead-panel [data-lead-submit] {
+  flex: 1;
+}
+
+@media (hover: hover) {
+  .contact-detail:has(a:hover) {
+    background: var(--olive-soft);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .contact-detail {
+    transition: background-color var(--touch-time) var(--ease);
+  }
+}
