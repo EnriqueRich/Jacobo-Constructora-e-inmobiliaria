@@ -1,3 +1,45 @@
+.photo-cover--contacto {
+  --cover-position: 50% 58%;
+}
+
+.photo-cover--contacto::before {
+  background:
+    linear-gradient(90deg, rgb(var(--cover-tint) / .94), rgb(var(--cover-tint) / .78) 34%, rgb(var(--cover-tint) / .18) 70%, transparent 94%),
+    linear-gradient(180deg, rgb(var(--cover-tint) / .48), transparent 26%, transparent 70%, rgb(var(--cover-tint) / .35));
+}
+
+.photo-cover--contacto .photo-cover__layout {
+  min-height: clamp(32rem, 68svh, 44rem);
+}
+
+.photo-cover--contacto .photo-cover__copy {
+  max-width: min(38rem, 57vw);
+}
+
+.photo-cover--contacto h1 {
+  max-width: 16ch;
+}
+
+@media (max-width: 650px) {
+  .photo-cover--contacto {
+    --cover-position: 72% 50%;
+  }
+
+  .photo-cover--contacto::before {
+    background: linear-gradient(180deg,
+      rgb(var(--cover-tint) / .76),
+      rgb(var(--cover-tint) / .09) 22%,
+      rgb(var(--cover-tint) / .18) 39%,
+      rgb(var(--cover-tint) / .79) 65%,
+      rgb(var(--cover-tint) / .96)
+    );
+  }
+
+  .photo-cover--contacto .photo-cover__copy {
+    max-width: none;
+  }
+}
+
 .home-quote.contact-module .home-quote-grid {
   align-items: start;
 }

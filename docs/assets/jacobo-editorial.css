@@ -123,8 +123,6 @@ main .catalog-section .interior-equipment-card { background: #fffdf6; }
 [data-layout="reading"] .guide-article-head { padding:clamp(1rem,3vw,2.4rem); border:1px solid var(--line); border-radius:var(--radius-media); background:var(--route-paper); }
 [data-layout="reading"] .guide-contents { background:var(--olive-soft); padding:1rem; border-radius:var(--radius-media); align-self:start; }
 [data-layout="reading"] .guide-prose section { border-top:1px solid var(--line); padding-top:1.05rem; }
-[data-layout="contact"] .contact-intro { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); align-items:center; gap:clamp(1rem,4vw,4rem); }
-[data-layout="contact"] .contact-photo img { aspect-ratio:16/9; object-fit:cover; border-radius:.85rem; }
 [data-layout="contact"] .flow-aside { background:var(--olive-soft); border-radius:.85rem; padding:clamp(1rem,3vw,2.2rem); }
 [data-layout="contact"] .lead-panel { border-top:4px solid var(--olive); }
 [data-layout="request"] .flow-hero { background:var(--canvas-wash); }
@@ -146,7 +144,6 @@ main .catalog-section .interior-equipment-card { background: #fffdf6; }
 @media (max-width:850px) {
   [data-layout] .interior-hero .interior-hero-grid,
   [data-layout="property"] .interior-inquiry,
-  [data-layout="contact"] .contact-intro,
   .model-layout { grid-template-columns:minmax(0,1fr); }
   [data-layout="equipment"] .equipment-detail-grid { grid-template-columns:minmax(0,1fr); grid-template-areas:"copy" "visual"; }
   [data-layout] .interior-hero h1 { max-width:22ch; }
