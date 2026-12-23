@@ -1,0 +1,14 @@
+.site-footer .brand {
+  display: inline-flex;
+  width: clamp(8.4rem, 15vw, 9.8rem);
+  background: transparent;
+  mix-blend-mode: screen;
+}
+
+/* El fondo claro se convierte en negro antes de mezclarlo con el verde del pie. */
+.site-footer .brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: grayscale(1) invert(1) contrast(1.48) sepia(.72) hue-rotate(25deg) saturate(1.4);
+}

@@ -1,3 +1,5 @@
+@import url("marca-pie.css");
+
 :root {
   color: #23301c;
   background: #f7f7f0;
@@ -19,7 +21,7 @@ a:focus-visible { outline: 3px solid #4d742f; outline-offset: 4px; }
 .legal-page p { max-width: 71ch; margin: 0 0 .9rem; }
 .legal-page .legal-lead { font-size: 1.125rem; }
 .site-footer { background: #263213; color: #fffff6; }
-.footer-legal { padding-block: 1.5rem; }
-.footer-legal p { margin: 0 0 .3rem; }
+.footer-legal { display: grid; justify-items: start; gap: .5rem; padding-block: 1.5rem; }
+.footer-legal nav { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
 .site-footer a { color: inherit; }
 .site-footer a:focus-visible { outline-color: #d9e7b7; }

@@ -20,7 +20,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F7F8F3">
-  <link rel="stylesheet" href="../assets/base.css?v=fluidez-1">
+  <link rel="stylesheet" href="../assets/base.css?v=cotizacion-2">
 
 
 
@@ -34,6 +34,8 @@
   <link rel="stylesheet" href="../assets/jacobo-editorial.css?v=fluidez-1">
   <link rel="stylesheet" href="../assets/portadas.css?v=1">
   <link rel="stylesheet" href="../assets/soluciones.css">
+  <link rel="stylesheet" href="../assets/guias-servicios.css">
+  <link rel="stylesheet" href="../assets/contacto-editorial.css?v=cotizacion-1">
 </head><body><div class="review-label">Vista previa de Jacobo · Demostración</div><a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header" data-header><div class="wrap header-inner">
     <a class="brand" href="../index.html" aria-label="Jacobo Constructora e Inmobiliaria, inicio"><img src="../img/jacobo-marca.webp" width="480" height="270" alt="Jacobo Constructora e Inmobiliaria"></a>
@@ -54,12 +56,12 @@
         <h1 id="titulo-apartado">Construcción y remodelación</h1>
         <p class="lead">Construye, amplía o renueva tu espacio. Cuéntanos qué quieres hacer y revisemos el alcance de la obra.</p>
         <div class="button-row">
-          <a class="button button-primary" data-primary-action href="../contacto/index.html?servicio=construccion">Cotizar por WhatsApp</a>
+          <a class="button button-primary" data-primary-action href="#cotizar-obra">Cotizar mi obra</a>
           <a class="text-link" href="#servicios-de-obra">Ver servicios de obra</a>
         </div>
       </div>
     </div>
-  </section><nav class="section-route" aria-label="En esta página"><ul class="wrap"><li><a href="#construccion">Obra nueva</a></li><li><a href="#remodelacion">Remodelación</a></li><li><a href="#acabados">Acabados</a></li><li><a href="#diseno">Diseño de proyectos</a></li></ul></nav>
+  </section><nav class="section-route" aria-label="En esta página"><ul class="wrap"><li><a href="#diseno">Diseño de proyectos</a></li><li><a href="#construccion">Obra nueva</a></li><li><a href="#remodelacion">Remodelación</a></li><li><a href="#acabados">Acabados</a></li><li><a href="#cotizar-obra">Cotizar</a></li></ul></nav>
   <section class="section solutions-section" id="servicios-de-obra" aria-labelledby="soluciones-obra">
     <div class="wrap">
       <header class="solutions-intro">
@@ -67,31 +69,6 @@
         <p>Elige el tipo de intervención para entender qué información ayuda a definir el alcance antes de cotizar.</p>
       </header>
       <div class="solutions-grid solutions-grid--works">
-        <article class="solution-card" id="construccion">
-          <div class="solution-media"><img src="../img/obra-construccion-560.webp" srcset="../img/obra-construccion-560.webp 560w, ../img/obra-construccion.webp 1080w" sizes="(max-width: 620px) 88vw, (max-width: 1200px) 46vw, 565px" width="1080" height="810" alt="Estructura metálica y piso en una obra en proceso" loading="lazy" decoding="async"></div>
-          <div class="solution-copy">
-            <h3>Construcción desde cero</h3>
-            <p>Si tienes un terreno o un proyecto por desarrollar, comparte el uso del inmueble, la ubicación y los planos disponibles.</p>
-            <a class="solution-link" href="../contacto/index.html?servicio=construccion">Consultar una obra nueva <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-        <article class="solution-card" id="remodelacion">
-          <div class="solution-media"><img src="../img/obra-remodelacion-560.webp" srcset="../img/obra-remodelacion-560.webp 560w, ../img/obra-remodelacion.webp 960w" sizes="(max-width: 620px) 88vw, (max-width: 1200px) 46vw, 565px" width="960" height="720" alt="Personal trabajando junto a un muro y una excavación" loading="lazy" decoding="async"></div>
-          <div class="solution-copy">
-            <h3>Remodelación y ampliación</h3>
-            <p>Cuéntanos qué ambientes quieres renovar, qué áreas buscas ampliar y cómo usas el espacio.</p>
-            <a class="solution-link" href="../contacto/index.html?servicio=construccion">Consultar una remodelación <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-        <article class="solution-card" id="acabados">
-          <div class="solution-media"><img src="../img/obra-acabados-560.webp" srcset="../img/obra-acabados-560.webp 560w, ../img/obra-acabados.webp 1080w" sizes="(max-width: 620px) 88vw, (max-width: 1200px) 46vw, 565px" width="1080" height="810" alt="Cocina con carpintería de madera y luminarias colgantes" loading="lazy" decoding="async"></div>
-          <div class="solution-copy">
-            <h3>Acabados y mantenimiento</h3>
-            <p>Define qué áreas necesitan conservación, mejoras o acabados para revisar los trabajos aplicables.</p>
-          <p class="solution-credit">Referencia visual de acabados</p>
-            <a class="solution-link" href="../contacto/index.html?servicio=construccion">Consultar acabados <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
         <article class="solution-card" id="diseno">
           <div class="solution-media"><img src="../img/obra-diseno-560.webp" srcset="../img/obra-diseno-560.webp 560w, ../img/obra-diseno.webp 1120w" sizes="(max-width: 620px) 88vw, (max-width: 1200px) 46vw, 565px" width="1120" height="840" alt="Visualización de la fachada de un edificio de varios niveles" loading="lazy" decoding="async"></div>
           <div class="solution-copy">
@@ -101,20 +78,59 @@
             <a class="solution-link" href="diseno-de-proyectos/index.html">Conocer el servicio de diseño <span aria-hidden="true">↗</span></a>
           </div>
         </article>
+        <article class="solution-card" id="construccion">
+          <div class="solution-media"><img src="../img/obra-construccion-560.webp" srcset="../img/obra-construccion-560.webp 560w, ../img/obra-construccion.webp 1080w" sizes="(max-width: 620px) 88vw, (max-width: 1200px) 46vw, 565px" width="1080" height="810" alt="Estructura metálica y piso en una obra en proceso" loading="lazy" decoding="async"></div>
+          <div class="solution-copy">
+            <h3>Construcción desde cero</h3>
+            <p>Si tienes un terreno o un proyecto por desarrollar, comparte el uso del inmueble, la ubicación y los planos disponibles.</p>
+            <a class="solution-link" href="#cotizar-obra" data-quote-work="Construcción desde cero">Consultar una obra nueva <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="solution-card" id="remodelacion">
+          <div class="solution-media"><img src="../img/obra-remodelacion-560.webp" srcset="../img/obra-remodelacion-560.webp 560w, ../img/obra-remodelacion.webp 960w" sizes="(max-width: 620px) 88vw, (max-width: 1200px) 46vw, 565px" width="960" height="720" alt="Personal trabajando junto a un muro y una excavación" loading="lazy" decoding="async"></div>
+          <div class="solution-copy">
+            <h3>Remodelación y ampliación</h3>
+            <p>Cuéntanos qué ambientes quieres renovar, qué áreas buscas ampliar y cómo usas el espacio.</p>
+            <a class="solution-link" href="#cotizar-obra" data-quote-work="Remodelación y ampliación">Consultar una remodelación <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="solution-card" id="acabados">
+          <div class="solution-media"><img src="../img/obra-acabados-560.webp" srcset="../img/obra-acabados-560.webp 560w, ../img/obra-acabados.webp 1080w" sizes="(max-width: 620px) 88vw, (max-width: 1200px) 46vw, 565px" width="1080" height="810" alt="Cocina con carpintería de madera y luminarias colgantes" loading="lazy" decoding="async"></div>
+          <div class="solution-copy">
+            <h3>Acabados y mantenimiento</h3>
+            <p>Define qué áreas necesitan conservación, mejoras o acabados para revisar los trabajos aplicables.</p>
+          <p class="solution-credit">Referencia visual de acabados</p>
+            <a class="solution-link" href="#cotizar-obra" data-quote-work="Acabados y mantenimiento">Consultar acabados <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="section construction-review"><div class="wrap construction-review-grid">
-    <figure class="media-frame interior-visual review-photo">
-    <div class="interior-photo-window"><img class="" src="../img/interior-excavacion.webp" alt="Excavaciones y tablones en un espacio delimitado por dos muros" width="960" height="1200" srcset="../img/interior-excavacion-640.webp 640w, ../img/interior-excavacion.webp 960w" sizes="(max-width: 760px) 90vw, 40vw" loading="lazy" decoding="async"></div>
-    
-  </figure>
-    <div class="review-copy">
-    <div><h2>Información útil para tu cotización</h2><p>Ubicación, tipo de trabajo, dimensiones aproximadas y fecha deseada de inicio son un buen punto de partida. Si aún no cuentas con planos, indícalo para conocer qué revisión se necesita.</p></div>
-    <div><h2>Un alcance definido antes de comenzar</h2><p>Revisa qué trabajos, materiales o especificaciones incluye la propuesta, así como sus tiempos estimados y condiciones de pago. Las modificaciones deben revisarse antes de ejecutarse.</p></div>
+  <section class="section construction-review" aria-labelledby="preparar-cotizacion-obra">
+    <div class="wrap">
+      <header class="section-head">
+        <h2 id="preparar-cotizacion-obra">Prepara la cotización de tu obra</h2>
+      </header>
+      <div class="construction-guide">
+        <figure class="media-frame interior-visual construction-guide-photo">
+          <div class="interior-photo-window">
+            <img src="../img/interior-excavacion.webp" srcset="../img/interior-excavacion-640.webp 640w, ../img/interior-excavacion.webp 960w, ../img/interior-excavacion-1200.webp 1200w" sizes="(max-width: 455px) calc(100vw - 2.5rem), (max-width: 900px) 91vw, (max-width: 1296px) 51vw, 42rem" width="1200" height="1500" alt="Excavaciones y tablones entre dos muros en una obra" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <div class="construction-guide-copy">
+          <div>
+            <h3>Qué compartir sobre tu proyecto</h3>
+            <p>Indica el tipo de trabajo, la colonia, las medidas aproximadas y cuándo te gustaría empezar. Si tienes planos, fotos o un croquis, menciónalo en la solicitud.</p>
+          </div>
+          <div>
+            <h3>Qué revisar en la propuesta</h3>
+            <p>Confirma qué trabajos y materiales están incluidos, el plazo estimado y la forma de pago. Acuerda cómo se cotizarán los cambios antes de autorizarlos.</p>
+          </div>
+        </div>
+      </div>
     </div>
-  </div></section>
+  </section>
   <section class="section interior-faq">
     <div class="wrap interior-split">
       <header class="section-head interior-section-head"><h2>Preguntas frecuentes</h2></header>
@@ -125,9 +141,61 @@
       </div>
     </div>
   </section>
-  <section class="section interior-closing">
-    <div class="wrap interior-closing-inner">
-      <div><h2>Hablemos de tu obra en Villahermosa</h2><p>Comparte el tipo de proyecto y la ubicación para que Jacobo revise el alcance.</p></div>
+  <section class="section interior-closing contact-module service-contact" id="cotizar-obra" aria-labelledby="cotizar-obra-titulo" tabindex="-1">
+    <div class="wrap service-contact-layout">
+      <div class="service-contact-intro">
+        <h2 id="cotizar-obra-titulo">Cotiza tu proyecto de construcción</h2>
+        <p>Comparte la ubicación y qué quieres hacer. Si ya tienes medidas, una fecha en mente o planos, esos datos ayudan a revisar el alcance de tu obra.</p>
+      </div>
+      <div class="lead-panel">
+        <h3>Datos de tu proyecto</h3>
+        <p class="jacobo-wa-tip" id="cotizar-obra-ayuda">Revisa el mensaje en WhatsApp antes de enviarlo.</p>
+        <form action="#" method="post" class="lead-form" data-lead-form="contact" data-capture-mode="whatsapp" aria-describedby="cotizar-obra-ayuda">
+      <input type="hidden" name="service" value="construccion">
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="cotizar-obra-work">Tipo de proyecto</label>
+          <select id="cotizar-obra-work" name="work" aria-describedby="cotizar-obra-work-error" required><option value="">Selecciona una opción</option><option value="Diseño de proyectos">Diseño de proyectos</option><option value="Construcción desde cero">Construcción desde cero</option><option value="Remodelación y ampliación">Remodelación y ampliación</option><option value="Acabados y mantenimiento">Acabados y mantenimiento</option></select>
+          <span class="field-error" id="cotizar-obra-work-error" data-field-error="work" hidden></span>
+        </div>
+        <div class="form-field">
+          <label for="cotizar-obra-name">Nombre (opcional)</label>
+          <input id="cotizar-obra-name" name="name" aria-describedby="cotizar-obra-name-error" type="text" maxlength="100" autocomplete="name">
+          <span class="field-error" id="cotizar-obra-name-error" data-field-error="name" hidden></span>
+        </div>
+        <div class="form-field">
+          <label for="cotizar-obra-area">Colonia o municipio de la obra</label>
+          <input id="cotizar-obra-area" name="area" aria-describedby="cotizar-obra-area-error" type="text" maxlength="120" required>
+          <span class="field-error" id="cotizar-obra-area-error" data-field-error="area" hidden></span>
+        </div>
+        <div class="form-field">
+          <label for="cotizar-obra-dimensions">Dimensiones aproximadas (opcional)</label>
+          <input id="cotizar-obra-dimensions" name="dimensions" aria-describedby="cotizar-obra-dimensions-error" type="text" maxlength="100" placeholder="Ej. 80 m²">
+          <span class="field-error" id="cotizar-obra-dimensions-error" data-field-error="dimensions" hidden></span>
+        </div>
+        <div class="form-field">
+          <label for="cotizar-obra-stage">Etapa del proyecto (opcional)</label>
+          <input id="cotizar-obra-stage" name="stage" aria-describedby="cotizar-obra-stage-error" type="text" maxlength="100" placeholder="Ej. Tengo terreno y planos">
+          <span class="field-error" id="cotizar-obra-stage-error" data-field-error="stage" hidden></span>
+        </div>
+        <div class="form-field">
+          <label for="cotizar-obra-preferredDate">Inicio deseado (opcional)</label>
+          <input id="cotizar-obra-preferredDate" name="preferredDate" aria-describedby="cotizar-obra-preferredDate-error" type="date">
+          <span class="field-error" id="cotizar-obra-preferredDate-error" data-field-error="preferredDate" hidden></span>
+        </div>
+      </div>
+        <div class="form-field">
+          <label for="cotizar-obra-message">¿Qué te gustaría construir o mejorar? (opcional)</label>
+          <textarea id="cotizar-obra-message" name="message" aria-describedby="cotizar-obra-message-error" maxlength="600" rows="4"></textarea>
+          <span class="field-error" id="cotizar-obra-message-error" data-field-error="message" hidden></span>
+        </div>
+          <div class="form-trap" aria-hidden="true"><label>Deja este campo vacío <input name="website" autocomplete="off" tabindex="-1"></label></div>
+          <div class="button-row"><button type="submit" class="button button-primary" data-lead-submit disabled>Continuar en WhatsApp</button></div>
+          <p class="form-status" data-form-status role="status" aria-live="polite" tabindex="-1" hidden></p>
+        </form>
+        <p data-jacobo-privacidad-formulario class="form-note">Consulta el <a href="../aviso-de-privacidad/index.html">aviso de privacidad</a> antes de compartir tus datos.</p>
+        <noscript><p><a class="text-link" href="https://wa.me/529934752149?text=Hola%2C%20Jacobo.%20Quiero%20cotizar%20un%20proyecto%20de%20construcci%C3%B3n." rel="noreferrer">Abrir WhatsApp directamente</a></p></noscript>
+      </div>
     </div>
   </section></main><footer class="site-footer"><div class="wrap footer-grid">
     <div class="footer-brand"><a class="brand" href="../index.html" aria-label="Jacobo Constructora e Inmobiliaria, inicio"><img src="../img/jacobo-marca.webp" width="480" height="270" alt="Jacobo Constructora e Inmobiliaria"></a><p>Construcción, servicios inmobiliarios y renta de maquinaria ligera en Villahermosa, Tabasco.</p></div>
@@ -145,7 +213,7 @@
     </nav>
   </div></footer>
 <script src="../assets/site.js?v=fluidez-1" defer></script>
-<script src="../assets/flows.js?v=fluidez-1" defer></script>
+<script src="../assets/flows.js?v=cotizacion-1" defer></script>
 <a class="jacobo-wa" href="https://wa.me/529934752149?text=Hola%2C%20Jacobo.%20Quiero%20cotizar%20una%20construcci%C3%B3n%20o%20remodelaci%C3%B3n." rel="noreferrer" aria-label="Abrir chat de Jacobo en WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 11.5a8.8 8.8 0 0 1-12.9 7.8l-4.6 1.2 1.2-4.4a8.8 8.8 0 1 1 16.3-4.6Z"/><path d="M8.3 8.2c.4 3.3 2.1 5.1 5.6 6.1l1.5-1.1 1.4.9c.2.2.2.6 0 .9-.8 1.1-2 1.2-3.3.8-3.6-1-6.4-3.7-7-7.2-.2-1.1.2-2.2.9-2.5.3-.1.5-.1.7.2l1 1.6-.8 1.1"/></svg><span>WhatsApp</span></a>
 </body>
 </html>

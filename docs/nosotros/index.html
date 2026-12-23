@@ -20,7 +20,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F7F8F3">
-  <link rel="stylesheet" href="../assets/base.css?v=fluidez-1">
+  <link rel="stylesheet" href="../assets/base.css?v=cotizacion-2">
 
 
 
@@ -34,6 +34,7 @@
   <link rel="stylesheet" href="../assets/jacobo-editorial.css?v=fluidez-1">
   <link rel="stylesheet" href="../assets/portadas.css?v=1">
   <link rel="stylesheet" href="../assets/soluciones.css">
+  <link rel="stylesheet" href="../assets/contacto-editorial.css?v=cotizacion-1">
 </head><body><div class="review-label">Vista previa de Jacobo · Demostración</div><a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header" data-header><div class="wrap header-inner">
     <a class="brand" href="../index.html" aria-label="Jacobo Constructora e Inmobiliaria, inicio"><img src="../img/jacobo-marca.webp" width="480" height="270" alt="Jacobo Constructora e Inmobiliaria"></a>
@@ -54,11 +55,11 @@
         <h1 id="titulo-apartado">Conoce a Jacobo</h1>
         <p class="lead">Reunimos construcción, servicios inmobiliarios y renta de maquinaria ligera para acompañar tu próximo proyecto.</p>
         <div class="button-row">
-          <a class="button button-primary" data-primary-action href="../contacto/index.html">Cotizar por WhatsApp</a>
+          <a class="button button-primary" data-primary-action href="#contactar-a-jacobo">Contactar a Jacobo</a>
         </div>
       </div>
     </div>
-  </section><nav class="section-route" aria-label="En esta página"><ul class="wrap"><li><a href="#areas">Áreas de servicio</a></li><li><a href="#referencias-visuales">Jacobo en imágenes</a></li><li><a href="../contacto/index.html">Contactar a Jacobo</a></li></ul></nav>
+  </section><nav class="section-route" aria-label="En esta página"><ul class="wrap"><li><a href="#areas">Áreas de servicio</a></li><li><a href="#referencias-visuales">Jacobo en imágenes</a></li><li><a href="#contactar-a-jacobo">Ir al formulario</a></li></ul></nav>
     <section class="section" id="areas"><div class="wrap interior-split company-directory">
       <header class="section-head interior-section-head"><h2>Tres áreas de servicio, una marca</h2><p>Cada servicio requiere un alcance y condiciones específicos. Empieza por el que corresponde a tu necesidad.</p></header>
       <ul class="interior-service-list"><li>
@@ -93,9 +94,103 @@
       </div>
     </div>
   </section>
-  <section class="section interior-closing">
-    <div class="wrap interior-closing-inner">
-      <div><h2>Dónde encontrarnos</h2><p>Conoce nuestros servicios en Villahermosa, Tabasco. Si tu proyecto está en otra localidad, comparte la ubicación para consultar cobertura.</p></div>
+  <section class="section interior-closing contact-module service-contact" id="contactar-a-jacobo" aria-labelledby="contactar-a-jacobo-titulo" tabindex="-1">
+    <div class="wrap service-contact-layout">
+      <div class="service-contact-intro">
+        <h2 id="contactar-a-jacobo-titulo">Contacta a Jacobo</h2>
+        <p>Atendemos en Villahermosa, Tabasco. Si tu proyecto está en otra localidad, indícanos el municipio para revisar la cobertura.</p>
+      </div>
+      <div class="lead-panel">
+        <h3>Cuéntanos qué necesitas</h3>
+        <p class="jacobo-wa-tip" id="contactar-a-jacobo-ayuda">Revisa el mensaje en WhatsApp antes de enviarlo.</p>
+        <form action="#" method="post" class="lead-form" data-lead-form="contact" data-capture-mode="whatsapp" aria-describedby="contactar-a-jacobo-ayuda">
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="contactar-a-jacobo-service">¿Qué servicio te interesa?</label>
+          <select id="contactar-a-jacobo-service" name="service" aria-describedby="contactar-a-jacobo-service-error" required><option value="">Elige un servicio</option><option value="diseno" data-service-category="construccion">Diseño de proyectos</option><option value="obra-nueva" data-service-category="construccion">Construcción desde cero</option><option value="remodelacion" data-service-category="construccion">Remodelación y ampliación</option><option value="acabados" data-service-category="construccion">Acabados y mantenimiento</option><option value="inmobiliaria" data-service-category="inmobiliaria">Servicios inmobiliarios</option><option value="maquinaria" data-service-category="maquinaria">Renta de maquinaria ligera</option></select>
+          <span class="field-error" id="contactar-a-jacobo-service-error" data-field-error="service" hidden></span>
+        </div>
+        <div class="form-field">
+          <label for="contactar-a-jacobo-name">Nombre (opcional)</label>
+          <input id="contactar-a-jacobo-name" name="name" aria-describedby="contactar-a-jacobo-name-error" type="text" maxlength="100" autocomplete="name">
+          <span class="field-error" id="contactar-a-jacobo-name-error" data-field-error="name" hidden></span>
+        </div>
+      </div>
+        <div class="form-field">
+          <label for="contactar-a-jacobo-area">Colonia o municipio (opcional)</label>
+          <input id="contactar-a-jacobo-area" name="area" aria-describedby="contactar-a-jacobo-area-error" type="text" maxlength="120">
+          <span class="field-error" id="contactar-a-jacobo-area-error" data-field-error="area" hidden></span>
+        </div>
+      <div class="form-grid" data-service-fields="construccion" hidden>
+        <div class="form-field">
+          <label for="contactar-a-jacobo-stage">Etapa del proyecto (opcional)</label>
+          <input id="contactar-a-jacobo-stage" name="stage" aria-describedby="contactar-a-jacobo-stage-error" type="text" maxlength="100" placeholder="Ej. Estoy por definir el diseño">
+          <span class="field-error" id="contactar-a-jacobo-stage-error" data-field-error="stage" hidden></span>
+        </div>
+        <div class="form-field">
+          <label for="contactar-a-jacobo-dimensions">Dimensiones aproximadas (opcional)</label>
+          <input id="contactar-a-jacobo-dimensions" name="dimensions" aria-describedby="contactar-a-jacobo-dimensions-error" type="text" maxlength="100" placeholder="Ej. 80 m²">
+          <span class="field-error" id="contactar-a-jacobo-dimensions-error" data-field-error="dimensions" hidden></span>
+        </div>
+      </div>
+      <div class="form-grid" data-service-fields="inmobiliaria" hidden>
+        <div class="form-field">
+          <label for="contactar-a-jacobo-operation">¿Qué te interesa? (opcional)</label>
+          <select id="contactar-a-jacobo-operation" name="operation" aria-describedby="contactar-a-jacobo-operation-error"><option value="">Selecciona una opción</option><option value="Comprar">Comprar</option><option value="Rentar">Rentar</option><option value="Vender">Vender</option><option value="Poner en renta">Poner en renta</option><option value="Solicitar información">Solicitar información</option></select>
+          <span class="field-error" id="contactar-a-jacobo-operation-error" data-field-error="operation" hidden></span>
+        </div>
+        <div class="form-field">
+          <label for="contactar-a-jacobo-propertyType">Tipo de inmueble (opcional)</label>
+          <select id="contactar-a-jacobo-propertyType" name="propertyType" aria-describedby="contactar-a-jacobo-propertyType-error"><option value="">Selecciona una opción</option><option value="Casa">Casa</option><option value="Departamento">Departamento</option><option value="Terreno">Terreno</option><option value="Local comercial">Local comercial</option><option value="Oficina">Oficina</option><option value="Bodega">Bodega</option><option value="Otro">Otro</option></select>
+          <span class="field-error" id="contactar-a-jacobo-propertyType-error" data-field-error="propertyType" hidden></span>
+        </div>
+        <div class="form-field">
+          <label for="contactar-a-jacobo-reference">Referencia (opcional)</label>
+          <input id="contactar-a-jacobo-reference" name="reference" aria-describedby="contactar-a-jacobo-reference-error" type="text" maxlength="120">
+          <span class="field-error" id="contactar-a-jacobo-reference-error" data-field-error="reference" hidden></span>
+        </div>
+        <div class="form-field">
+          <label for="contactar-a-jacobo-budget">Presupuesto aproximado (opcional)</label>
+          <input id="contactar-a-jacobo-budget" name="budget" aria-describedby="contactar-a-jacobo-budget-error" type="text" maxlength="100">
+          <span class="field-error" id="contactar-a-jacobo-budget-error" data-field-error="budget" hidden></span>
+        </div>
+      </div>
+      <div class="form-grid" data-service-fields="maquinaria" hidden>
+        <div class="form-field">
+          <label for="contactar-a-jacobo-equipment">Equipo de interés (opcional)</label>
+          <select id="contactar-a-jacobo-equipment" name="equipment" aria-describedby="contactar-a-jacobo-equipment-error"><option value="" selected>Aún no he elegido</option><option value="andamios-con-tablon">Andamios con tablón</option><option value="martillo-demoledor">Martillo demoledor DEWALT D25980-B3</option><option value="generador-electrico">Generador eléctrico WB8000</option><option value="revolvedora-concreto">Revolvedora Cipsa Maxi 10 M10PMP9</option><option value="bailarina-compactadora">Bailarina compactadora Takashi TBL6.5</option><option value="vibrador-concreto">Vibrador de concreto TKA-VHGX/1 VIPER</option><option value="desbrozadora">Desbrozadora STIHL FS 280</option><option value="hidrolavadora">Hidrolavadora</option><option value="esmeriladora-truper">Esmeriladora Truper 12872</option><option value="esmeril-makita">Esmeril Makita GA7020</option><option value="bomba-truper">Bomba Truper BOS-1LP</option></select>
+          <span class="field-error" id="contactar-a-jacobo-equipment-error" data-field-error="equipment" hidden></span>
+        </div>
+        <div data-contact-quantity hidden>
+        <div class="form-field">
+          <label for="contactar-a-jacobo-quantity">Cantidad</label>
+          <input id="contactar-a-jacobo-quantity" name="quantity" aria-describedby="contactar-a-jacobo-quantity-error" type="number" min="1" max="99" value="1">
+          <span class="field-error" id="contactar-a-jacobo-quantity-error" data-field-error="quantity" hidden></span>
+        </div>
+        </div>
+        <div class="form-field">
+          <label for="contactar-a-jacobo-startDate">Fecha de inicio (opcional)</label>
+          <input id="contactar-a-jacobo-startDate" name="startDate" aria-describedby="contactar-a-jacobo-startDate-error" type="date">
+          <span class="field-error" id="contactar-a-jacobo-startDate-error" data-field-error="startDate" hidden></span>
+        </div>
+        <div class="form-field">
+          <label for="contactar-a-jacobo-endDate">Fecha de fin (opcional)</label>
+          <input id="contactar-a-jacobo-endDate" name="endDate" aria-describedby="contactar-a-jacobo-endDate-error" type="date">
+          <span class="field-error" id="contactar-a-jacobo-endDate-error" data-field-error="endDate" hidden></span>
+        </div>
+      </div>
+        <div class="form-field">
+          <label for="contactar-a-jacobo-message">¿Qué necesitas?</label>
+          <textarea id="contactar-a-jacobo-message" name="message" aria-describedby="contactar-a-jacobo-message-error" maxlength="600" rows="4" required></textarea>
+          <span class="field-error" id="contactar-a-jacobo-message-error" data-field-error="message" hidden></span>
+        </div>
+          <div class="form-trap" aria-hidden="true"><label>Deja este campo vacío <input name="website" autocomplete="off" tabindex="-1"></label></div>
+          <div class="button-row"><button type="submit" class="button button-primary" data-lead-submit disabled>Continuar en WhatsApp</button></div>
+          <p class="form-status" data-form-status role="status" aria-live="polite" tabindex="-1" hidden></p>
+        </form>
+        <p data-jacobo-privacidad-formulario class="form-note">Consulta el <a href="../aviso-de-privacidad/index.html">aviso de privacidad</a> antes de compartir tus datos.</p>
+        <noscript><p><a class="text-link" href="https://wa.me/529934752149?text=Hola%2C%20Jacobo.%20Quiero%20informaci%C3%B3n%20sobre%20sus%20servicios." rel="noreferrer">Abrir WhatsApp directamente</a></p></noscript>
+      </div>
     </div>
   </section></main><footer class="site-footer"><div class="wrap footer-grid">
     <div class="footer-brand"><a class="brand" href="../index.html" aria-label="Jacobo Constructora e Inmobiliaria, inicio"><img src="../img/jacobo-marca.webp" width="480" height="270" alt="Jacobo Constructora e Inmobiliaria"></a><p>Construcción, servicios inmobiliarios y renta de maquinaria ligera en Villahermosa, Tabasco.</p></div>
@@ -113,7 +208,7 @@
     </nav>
   </div></footer>
 <script src="../assets/site.js?v=fluidez-1" defer></script>
-<script src="../assets/flows.js?v=fluidez-1" defer></script>
+<script src="../assets/flows.js?v=cotizacion-1" defer></script>
 <a class="jacobo-wa" href="https://wa.me/529934752149?text=Hola%2C%20Jacobo.%20Quiero%20informaci%C3%B3n%20para%20una%20cotizaci%C3%B3n." rel="noreferrer" aria-label="Abrir chat de Jacobo en WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 11.5a8.8 8.8 0 0 1-12.9 7.8l-4.6 1.2 1.2-4.4a8.8 8.8 0 1 1 16.3-4.6Z"/><path d="M8.3 8.2c.4 3.3 2.1 5.1 5.6 6.1l1.5-1.1 1.4.9c.2.2.2.6 0 .9-.8 1.1-2 1.2-3.3.8-3.6-1-6.4-3.7-7-7.2-.2-1.1.2-2.2.9-2.5.3-.1.5-.1.7.2l1 1.6-.8 1.1"/></svg><span>WhatsApp</span></a>
 </body>
 </html>

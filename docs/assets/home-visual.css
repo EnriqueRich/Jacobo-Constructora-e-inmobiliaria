@@ -78,7 +78,7 @@
   background: var(--olive-soft);
   border-radius: .2rem;
 }
-.service-photo img, .faq-photo {
+.service-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -155,12 +155,16 @@
 }
 .stage-image figcaption span { font-size: .83rem; }
 .stage-image figcaption strong { font-size: clamp(1.45rem, 2.5vw, 2.4rem); line-height: 1.12; letter-spacing: -.035em; }
-.faq-section .section-head { align-content: start; }
+.faq-section .section-head > p { max-width: 54ch; }
+.faq-section .faq-grid {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.25rem, 4vw, 3.5rem);
+}
 .faq-photo {
-  margin-top: 1.15rem;
+  width: 100%;
   height: auto;
-  aspect-ratio: 12/7;
-  border-radius: .2rem;
+  border-radius: var(--radius-media);
 }
 .home-quote {
   position: relative;
@@ -214,6 +218,9 @@
     @keyframes hero-inset-exit { from { transform: none; } to { transform: translateY(-1.2rem); } }
   }
 }
+@media (max-width: 900px) {
+  .faq-section .faq-grid { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 700px) {
   .home-hero-grid { grid-template-columns: 1fr; padding-top: 1.6rem; gap: 1.2rem; }
   .hero-composition { padding-right: 12%; }
@@ -234,10 +241,6 @@
   .stage-layout .editorial-copy, .stage-viewer { grid-column: 1; grid-row: auto; }
   .stage-grid { gap: .3rem 0; }
   .faq-section { padding-block: 2.75rem 3.4rem; }
-  .faq-section .faq-grid { grid-template-columns: minmax(0, 1fr); gap: 1.15rem; }
-  .faq-section .section-head { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: .7rem; margin-block: 0; }
-  .faq-section .section-head > p { max-width: 45ch; }
-  .faq-section .faq-photo { display: none; }
   .faq-section .faq-list summary { min-height: 3rem; scroll-margin-block: .75rem 4.5rem; }
   .quote-photo-backdrop { background: var(--footer); }
   .quote-photo-backdrop::after { background: linear-gradient(180deg, rgb(19 32 18 / .86), rgb(19 32 18 / .78) 20rem, transparent 32rem); }

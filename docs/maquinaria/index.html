@@ -20,7 +20,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F7F8F3">
-  <link rel="stylesheet" href="../assets/base.css?v=fluidez-1">
+  <link rel="stylesheet" href="../assets/base.css?v=cotizacion-2">
 
 
 
@@ -33,6 +33,7 @@
   <link rel="stylesheet" href="../assets/referencias.css">
   <link rel="stylesheet" href="../assets/jacobo-editorial.css?v=fluidez-1">
   <link rel="stylesheet" href="../assets/portadas.css?v=1">
+  <link rel="stylesheet" href="../assets/cotizacion-maquinaria.css">
 </head><body><div class="review-label">Vista previa de Jacobo · Demostración</div><a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header" data-header><div class="wrap header-inner">
     <a class="brand" href="../index.html" aria-label="Jacobo Constructora e Inmobiliaria, inicio"><img src="../img/jacobo-marca.webp" width="480" height="270" alt="Jacobo Constructora e Inmobiliaria"></a>
@@ -54,11 +55,11 @@
         <p class="lead">Encuentra equipo para tu obra, consulta las tarifas y confirma la disponibilidad para tus fechas.</p>
         <div class="button-row">
           <a class="button button-primary" href="#catalogo">Explorar equipos</a>
-          <a class="text-link" href="../contacto/index.html?servicio=maquinaria">Ayuda para elegir equipo</a>
+          <a class="text-link" href="#condiciones">Cotizar maquinaria</a>
         </div>
       </div>
     </div>
-  </section><nav class="section-route" aria-label="En esta página"><ul class="wrap"><li><a href="#catalogo">Catálogo y tarifas</a></li><li><a href="#condiciones">Condiciones de renta</a></li><li><a href="#preguntas-equipo">Preguntas frecuentes</a></li></ul></nav>
+  </section><nav class="section-route" aria-label="En esta página"><ul class="wrap"><li><a href="#catalogo">Catálogo y tarifas</a></li><li><a href="#condiciones">Cotizar maquinaria</a></li><li><a href="#preguntas-equipo">Preguntas frecuentes</a></li></ul></nav>
     <section class="section catalog-section" id="catalogo"><div class="wrap" data-catalog>
       <header class="section-head interior-section-head"><h2>Catálogo de equipos</h2><p>Agrega los equipos que necesitas para reunirlos en una solicitud de cotización. Las tarifas son de referencia. Confirma disponibilidad y condiciones para tus fechas por WhatsApp.</p></header>
       <div class="catalog-controls" data-catalog-controls hidden>
@@ -248,10 +249,44 @@
       </div>
     </div>
   </section>
-  <section class="section interior-rental-terms" id="condiciones"><div class="wrap interior-split">
-      <header class="section-head interior-section-head"><h2>Información para cotizar</h2></header>
-      <div><p>Solicita una cotización vigente. Revisa periodo de uso, importe total, impuestos, traslado, accesorios, consumibles y condiciones de devolución antes de confirmar.</p><p>La selección de equipo prepara tu consulta. Jacobo confirmará la disponibilidad y las condiciones.</p><div class="button-row"><a class="button button-secondary" href="../carrito/index.html">Ver mi solicitud</a></div></div>
-    </div></section>
+  <section class="section rental-quote" id="condiciones" aria-labelledby="cotiza-maquinaria">
+    <header class="wrap section-head rental-quote__intro">
+      <h2 id="cotiza-maquinaria">Cotiza tu maquinaria</h2>
+      <p>Agrega los equipos que necesites y comparte las fechas de uso para consultar disponibilidad y precio.</p>
+    </header>
+    <div class="wrap rental-quote__layout" data-cart>
+      <div class="rental-quote__selection">
+        <form class="rental-picker" data-add-form hidden aria-label="Agregar equipo al carrito">
+          <div class="form-field"><label for="renta-equipo">Equipo</label><select name="equipment" id="renta-equipo" required><option value="">Elige un equipo</option></select></div>
+          <div class="form-field"><label for="renta-cantidad">Cantidad</label><input name="quantity" id="renta-cantidad" type="number" inputmode="numeric" min="1" max="99" step="1" value="1" required></div>
+          <button class="button button-secondary" type="submit" data-add-equipment>Agregar al carrito</button>
+        </form>
+        <h3>Tu carrito de renta</h3>
+        <div class="cart-empty" data-cart-empty><p>Aquí aparecerán los equipos que agregues.</p></div>
+        <ul class="cart-items" aria-label="Equipos en tu carrito" data-cart-items hidden></ul>
+        <p class="selection-error" data-cart-status role="status" hidden></p>
+        <div class="cart-foot" data-cart-foot hidden><a class="text-link" href="../carrito/index.html">Ver mi solicitud de equipos</a></div>
+      </div>
+      <div class="rental-quote__form lead-panel">
+        <h3>Datos de la renta</h3>
+        <form action="#" method="post" class="lead-form" data-lead-form="cart" data-capture-mode="whatsapp" aria-describedby="renta-wa-help">
+          <div class="form-grid">
+            <div class="form-field"><label for="renta-inicio">Fecha de inicio</label><input type="date" name="startDate" id="renta-inicio" required></div>
+            <div class="form-field"><label for="renta-fin">Fecha de fin</label><input type="date" name="endDate" id="renta-fin" aria-describedby="renta-fin-error" required><span class="field-error" id="renta-fin-error" data-field-error="endDate" hidden></span></div>
+          </div>
+          <div class="form-field"><label for="renta-zona">Colonia o municipio de la obra</label><input type="text" name="area" id="renta-zona" maxlength="120" required></div>
+          <div class="form-field"><label for="renta-nombre">Nombre (opcional)</label><input type="text" name="name" id="renta-nombre" autocomplete="name" maxlength="100"></div>
+          <div class="form-field"><label for="renta-notas">¿Qué otra cosa debemos saber? (opcional)</label><textarea id="renta-notas" name="message" rows="3" maxlength="600" placeholder="Por ejemplo, si necesitas traslado o accesorios."></textarea></div>
+          <div class="form-trap" aria-hidden="true"><label>Deja este campo vacío <input name="website" autocomplete="off" tabindex="-1"></label></div>
+          <p class="form-note" id="renta-wa-help">Revisa el mensaje en WhatsApp antes de enviarlo. Jacobo confirmará el importe total y las condiciones de entrega y devolución.</p>
+          <div class="button-row"><button class="button button-primary" type="submit" data-lead-submit disabled>Continuar en WhatsApp</button></div>
+          <p class="form-status" data-form-status role="status" aria-live="polite" tabindex="-1" hidden></p>
+          <p class="form-note"><a href="../aviso-de-privacidad/index.html">Aviso de privacidad</a></p>
+        </form>
+        <noscript><p>Para cotizar directamente, <a href="https://wa.me/529934752149?text=Hola%2C%20Jacobo.%20Quiero%20cotizar%20maquinaria%20ligera." rel="noreferrer">escribe a Jacobo en WhatsApp</a> e indica el equipo, la cantidad y las fechas.</p></noscript>
+      </div>
+    </div>
+  </section>
     <section class="section interior-faq" id="preguntas-equipo">
     <div class="wrap interior-split">
       <header class="section-head interior-section-head"><h2>Preguntas frecuentes</h2></header>
@@ -262,9 +297,14 @@
       </div>
     </div>
   </section>
-    <section class="section interior-closing">
-    <div class="wrap interior-closing-inner">
-      <div><h2>¿Necesitas ayuda para elegir el equipo?</h2><p>Indica la tarea, las fechas y la ubicación aproximada. Estos datos ayudan a revisar qué equipo se ajusta al trabajo.</p></div>
+  <section class="rental-help" aria-labelledby="ayuda-equipo">
+    <div class="wrap rental-help__inner">
+      <div class="rental-help__copy">
+        <h2 id="ayuda-equipo">¿Qué equipo te conviene?</h2>
+        <p>Describe el trabajo, el tipo de superficie y el espacio disponible para maniobrar. También puedes pedir orientación si todavía estás definiendo las fechas.</p>
+        <a class="button button-primary" href="../contacto/index.html?servicio=maquinaria#formulario">Pedir orientación</a>
+      </div>
+      <img class="rental-help__photo" src="../img/interior-vibrador-640.webp" width="640" height="800" loading="lazy" decoding="async" alt="Vibrador de concreto con marco amarillo y manguera de trabajo">
     </div>
   </section></main><footer class="site-footer"><div class="wrap footer-grid">
     <div class="footer-brand"><a class="brand" href="../index.html" aria-label="Jacobo Constructora e Inmobiliaria, inicio"><img src="../img/jacobo-marca.webp" width="480" height="270" alt="Jacobo Constructora e Inmobiliaria"></a><p>Construcción, servicios inmobiliarios y renta de maquinaria ligera en Villahermosa, Tabasco.</p></div>
@@ -282,7 +322,7 @@
     </nav>
   </div></footer>
 <script src="../assets/site.js?v=fluidez-1" defer></script>
-<script src="../assets/flows.js?v=fluidez-1" defer></script>
+<script src="../assets/flows.js?v=cotizacion-2" defer></script>
 <script src="../assets/catalog.js?v=fluidez-1" defer></script>
 <a class="jacobo-wa" href="https://wa.me/529934752149?text=Hola%2C%20Jacobo.%20Quiero%20cotizar%20la%20renta%20de%20maquinaria%20ligera." rel="noreferrer" aria-label="Abrir chat de Jacobo en WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 11.5a8.8 8.8 0 0 1-12.9 7.8l-4.6 1.2 1.2-4.4a8.8 8.8 0 1 1 16.3-4.6Z"/><path d="M8.3 8.2c.4 3.3 2.1 5.1 5.6 6.1l1.5-1.1 1.4.9c.2.2.2.6 0 .9-.8 1.1-2 1.2-3.3.8-3.6-1-6.4-3.7-7-7.2-.2-1.1.2-2.2.9-2.5.3-.1.5-.1.7.2l1 1.6-.8 1.1"/></svg><span>WhatsApp</span></a>
 </body>

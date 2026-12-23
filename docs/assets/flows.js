@@ -1,6 +1,7 @@
 (() => {
   const siteRoot = new URL('../', document.currentScript.src);
   const STORAGE_KEY = 'jacobo-equipment-selection';
+  const RENTAL_DRAFT_KEY = 'jacobo-rental-draft';
   const VERSION = 1;
   const MAX_QUANTITY = 99;
   const validSlug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -11,7 +12,15 @@
   const parse = (value, fallback) => {
     try { return JSON.parse(value) ?? fallback; } catch { return fallback; }
   };
-  const catalog = new Map(parse(cart?.dataset.catalog, []).map(item => [item.slug, item]));
+  const catalog = new Map(parse(cart?.dataset.catalog, null)?.map(item => [item.slug, item]));
+  if (cart && !cart.dataset.catalog) {
+    for (const card of document.querySelectorAll('[data-equipment-card]')) {
+      const slug = card.querySelector('[data-add-equipment]')?.dataset.addEquipment;
+      const name = card.querySelector('h3')?.textContent.trim();
+      const image = card.querySelector('.equipment-image')?.src;
+      if (slug && name) catalog.set(slug, { slug, name, image });
+    }
+  }
   const listedSlugs = parse(document.querySelector('[data-equipment-slugs]')?.dataset.equipmentSlugs, null);
   const allowed = new Set(listedSlugs || [...catalog.keys(), ...addForms.map(form => form.querySelector('[data-add-equipment]')?.dataset.addEquipment)]);
   const checkSlug = slug => typeof slug === 'string' && validSlug.test(slug) && (!listedSlugs || allowed.has(slug));
@@ -23,6 +32,24 @@
   const captureArea = [...(cart?.querySelectorAll('[data-cart-capture]') || [])];
   const whatsapp = cart?.querySelector('[data-cart-whatsapp]');
   const cartLead = cart?.querySelector('[data-lead-form="cart"]');
+  const draftFields = ['name', 'area', 'startDate', 'endDate', 'message'];
+
+  function restoreRentalDraft() {
+    if (!cartLead) return;
+    try {
+      const draft = parse(sessionStorage.getItem(RENTAL_DRAFT_KEY), {});
+      for (const key of draftFields) {
+        const field = cartLead.elements.namedItem(key);
+        if (field && typeof draft[key] === 'string') field.value = draft[key];
+      }
+    } catch { /* The form remains available if tab storage is blocked. */ }
+  }
+
+  function saveRentalDraft(event) {
+    if (!draftFields.includes(event.target.name)) return;
+    const fields = draftFields.map(key => [key, cartLead.elements.namedItem(key)?.value || '']);
+    try { sessionStorage.setItem(RENTAL_DRAFT_KEY, JSON.stringify(Object.fromEntries(fields))); } catch { /* Keep the current form values. */ }
+  }
 
   function readSelection(raw) {
     const data = parse(raw, {});
@@ -125,8 +152,18 @@
     updateWhatsapp();
   }
 
+  restoreRentalDraft();
+  cartLead?.addEventListener('input', saveRentalDraft);
+  cartLead?.addEventListener('change', saveRentalDraft);
   updateCount();
   renderCart();
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    try { selected = readSelection(localStorage.getItem(STORAGE_KEY)); } catch { /* Keep in-tab selection. */ }
+    restoreRentalDraft();
+    updateCount();
+    renderCart();
+  });
   window.addEventListener('storage', event => {
     if (event.key !== STORAGE_KEY && event.key !== null) return;
     selected = readSelection(event.newValue);
@@ -136,8 +173,12 @@
 
   for (const form of addForms) {
     const button = form.querySelector('[data-add-equipment]');
-    const slug = button?.dataset.addEquipment;
-    if (!checkSlug(slug)) continue;
+    const fixedSlug = button?.dataset.addEquipment;
+    const picker = form.elements.namedItem('equipment');
+    if (picker) {
+      for (const item of catalog.values()) picker.add(new Option(item.name, item.slug));
+      if (!catalog.size) continue;
+    } else if (!checkSlug(fixedSlug)) continue;
     const feedback = element('p', 'selection-error');
     feedback.hidden = true;
     form.append(feedback);
@@ -148,6 +189,12 @@
     };
     form.addEventListener('submit', event => {
       event.preventDefault();
+      const slug = picker?.value || fixedSlug;
+      if (!checkSlug(slug) || (picker && !catalog.has(slug))) {
+        addingError('Elige un equipo para agregarlo al carrito.');
+        picker?.focus();
+        return;
+      }
       const field = form.elements.namedItem('quantity');
       const count = quantity(field?.value ?? 1);
       if (!count) {
@@ -164,7 +211,8 @@
       persistSelection();
       updateCount();
       renderCart();
-      const message = 'Equipo agregado. Revisa tu selección en Mi solicitud de equipos.';
+      const item = catalog.get(slug);
+      const message = item ? `${count} × ${item.name} agregado a tu solicitud.` : 'Equipo agregado. Revisa tu selección en Mi solicitud de equipos.';
       say(message);
       button.dataset.added = 'true';
       const prior = button.textContent;
@@ -222,6 +270,7 @@
     const isCart = form.dataset.leadForm === 'cart';
     const field = key => form.elements.namedItem(key);
     const serviceField = field('service');
+    const workField = field('work');
     const equipField = field('equipment');
     const submit = form.querySelector('[data-lead-submit]');
     const status = form.querySelector('[data-form-status]');
@@ -230,8 +279,13 @@
 
     let lastNavigation = -Infinity;
 
+    function serviceCategory() {
+      if (isCart) return 'maquinaria';
+      return serviceField?.selectedOptions?.[0]?.dataset.serviceCategory || serviceField?.value;
+    }
+
     function updateContext() {
-      const current = isCart ? 'maquinaria' : serviceField?.value;
+      const current = serviceCategory();
       for (const context of contexts) {
         const active = context.dataset.serviceFields === current;
         context.hidden = !active;
@@ -266,16 +320,23 @@
       return first;
     }
 
-    if (!isCart && serviceField) {
+    if (!isCart) {
       const params = new URLSearchParams(location.search);
       const requested = params.get('servicio');
-      if ([...serviceField.options].some(option => option.value === requested)) serviceField.value = requested;
-      if (serviceField.value === 'maquinaria' && equipField && [...equipField.options].some(option => option.value && option.value === params.get('equipo'))) {
+      if (serviceField?.options && [...serviceField.options].some(option => option.value === requested)) serviceField.value = requested;
+      if (serviceCategory() === 'maquinaria' && equipField && [...equipField.options].some(option => option.value && option.value === params.get('equipo'))) {
         equipField.value = params.get('equipo');
         field('quantity').value = quantity(params.get('cantidad')) ?? 1;
       }
-      const work = field('work');
-      if (serviceField.value === 'construccion' && params.get('tipo') === 'diseno' && work) work.value = 'Diseño de proyectos';
+      if (serviceCategory() === 'construccion' && params.get('tipo') === 'diseno' && workField) workField.value = 'Diseño de proyectos';
+    }
+    if (workField) {
+      for (const link of document.querySelectorAll('[data-quote-work]')) {
+        link.addEventListener('click', event => {
+          if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          workField.value = link.dataset.quoteWork;
+        });
+      }
     }
     updateContext();
     submit.disabled = false;
@@ -293,7 +354,7 @@
         showStatus('No pudimos preparar tu mensaje. Usa el enlace directo de WhatsApp.', 'error', true);
         return;
       }
-      const service = isCart ? 'maquinaria' : data.service;
+      const service = serviceCategory();
       const serviceNames = {
         construccion: 'Construcción y diseño',
         maquinaria: 'Renta de maquinaria',
@@ -309,7 +370,14 @@
         error?.focus();
         return;
       }
-      const lines = [service === 'inmobiliaria' ? 'Hola, Jacobo. Quiero hacer una consulta inmobiliaria.' : 'Hola, Jacobo. Quiero solicitar una cotización.', 'Servicio: ' + serviceNames[service]];
+      const chosenService = serviceField?.selectedOptions?.[0];
+      const serviceName = chosenService?.dataset.serviceCategory ? chosenService.textContent.trim() : serviceNames[service];
+      if (field('message')?.required && !String(data.message ?? '').trim()) {
+        const error = setErrors({ message: 'Cuéntanos qué necesitas para continuar.' });
+        error?.focus();
+        return;
+      }
+      const lines = [service === 'inmobiliaria' ? 'Hola, Jacobo. Quiero hacer una consulta inmobiliaria.' : 'Hola, Jacobo. Quiero solicitar una cotización.', 'Servicio: ' + serviceName];
       const add = (label, value) => {
         const clean = String(value ?? '').trim();
         if (clean) lines.push(label + ': ' + clean);
@@ -320,7 +388,9 @@
         add('Tipo de trabajo', data.work);
         add('Etapa del proyecto', data.stage);
         add('Dimensiones aproximadas', data.dimensions);
+        add('Inicio deseado', data.preferredDate);
       } else if (service === 'inmobiliaria') {
+        add('Operación', data.operation);
         add('Tipo de inmueble', data.propertyType);
         add('Referencia', data.reference);
         add('Presupuesto aproximado', data.budget);

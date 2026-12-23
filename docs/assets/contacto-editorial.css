@@ -100,6 +100,40 @@
   flex: 1;
 }
 
+.service-contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: clamp(1.4rem, 5vw, 4.5rem);
+  padding-block-start: clamp(1.4rem, 3vw, 2.6rem);
+  border-block-start: 1px solid #c3ccb7;
+}
+
+.service-contact-intro {
+  display: grid;
+  gap: .8rem;
+}
+
+.service-contact-intro p {
+  max-inline-size: 45ch;
+  color: var(--muted);
+}
+
+.service-contact .lead-panel {
+  min-inline-size: 0;
+  border-block-start: 3px solid var(--olive);
+}
+
+.service-contact .lead-panel h3 {
+  font-size: clamp(1.3rem, 2.4vw, 1.85rem);
+}
+
+@media (max-width: 840px) {
+  .service-contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (hover: hover) {
   .contact-detail:has(a:hover) {
     background: var(--olive-soft);
